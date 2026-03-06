@@ -3,11 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dylan Sandfelder - Royal Palace</title>
+    <title>Dylan Sandfelder - Ephemeris</title>
     
-    <!-- Palace Theme CSS -->
+    <!-- Ephemeris Theme CSS -->
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700;900&family=Exo+2:ital,wght@0,300;0,400;0,500;0,600;1,400&display=swap');
         
         * {
             margin: 0;
@@ -16,33 +16,37 @@
         }
 
         :root {
-            --royal-gold: #d4af37;
-            --deep-gold: #b8860b;
-            --royal-purple: #663399;
-            --deep-purple: #4a1a4a;
-            --royal-blue: #1e3a8a;
-            --deep-blue: #1e40af;
-            --palace-cream: #faf7f0;
-            --marble-white: #f8f6f0;
-            --ornate-bronze: #cd7f32;
-            --velvet-red: #8b0000;
-            --text-gold: #b8860b;
-            --text-dark: #2c1810;
-            --text-royal: #4a1a4a;
-            --shadow-gold: rgba(212, 175, 55, 0.3);
-            --shadow-purple: rgba(102, 51, 153, 0.2);
+            --cosmic-deep: #0a0a0f;
+            --space-dark: #1a1a2e;
+            --nebula-purple: #16213e;
+            --star-white: #ffffff;
+            --star-blue: #87ceeb;
+            --star-gold: #ffd700;
+            --planet-orange: #ff6b35;
+            --comet-cyan: #00ffff;
+            --galaxy-violet: #8a2be2;
+            --aurora-green: #00ff7f;
+            --meteor-silver: #c0c0c0;
+            --text-light: #e6e6fa;
+            --text-bright: #ffffff;
+            --text-cosmic: #b19cd9;
+            --glow-blue: rgba(135, 206, 235, 0.6);
+            --glow-purple: rgba(138, 43, 226, 0.4);
+            --glow-gold: rgba(255, 215, 0, 0.5);
         }
 
         body {
-            font-family: 'Crimson Text', 'Times New Roman', serif;
-            background: linear-gradient(135deg, var(--palace-cream) 0%, var(--marble-white) 100%);
-            color: var(--text-dark);
-            line-height: 1.8;
+            font-family: 'Exo 2', 'Arial', sans-serif;
+            background: var(--cosmic-deep);
+            color: var(--text-light);
+            line-height: 1.7;
             font-weight: 400;
             overflow-x: hidden;
             position: relative;
+            min-height: 100vh;
         }
 
+        /* Cosmic star field background */
         body::before {
             content: '';
             position: fixed;
@@ -51,44 +55,86 @@
             right: 0;
             bottom: 0;
             background: 
-                radial-gradient(circle at 20% 20%, var(--shadow-gold) 0%, transparent 50%),
-                radial-gradient(circle at 80% 80%, var(--shadow-purple) 0%, transparent 50%),
-                linear-gradient(45deg, transparent 0%, rgba(212, 175, 55, 0.05) 50%, transparent 100%),
-                repeating-linear-gradient(
-                    45deg,
-                    transparent,
-                    transparent 100px,
-                    rgba(212, 175, 55, 0.02) 100px,
-                    rgba(212, 175, 55, 0.02) 102px
-                );
+                radial-gradient(2px 2px at 20px 30px, var(--star-white), transparent),
+                radial-gradient(2px 2px at 40px 70px, var(--star-blue), transparent),
+                radial-gradient(1px 1px at 90px 40px, var(--star-gold), transparent),
+                radial-gradient(1px 1px at 130px 80px, var(--star-white), transparent),
+                radial-gradient(2px 2px at 160px 30px, var(--comet-cyan), transparent),
+                radial-gradient(1px 1px at 200px 90px, var(--star-blue), transparent),
+                radial-gradient(2px 2px at 240px 50px, var(--star-white), transparent),
+                radial-gradient(1px 1px at 280px 10px, var(--star-gold), transparent),
+                radial-gradient(1px 1px at 320px 70px, var(--star-white), transparent),
+                radial-gradient(2px 2px at 360px 40px, var(--star-blue), transparent),
+                linear-gradient(135deg, var(--cosmic-deep) 0%, var(--space-dark) 50%, var(--nebula-purple) 100%);
+            background-repeat: repeat;
+            background-size: 400px 400px;
+            animation: starfield 200s linear infinite;
+            pointer-events: none;
+            z-index: -2;
+        }
+
+        /* Nebula overlay */
+        body::after {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(ellipse at 20% 20%, var(--glow-purple) 0%, transparent 50%),
+                radial-gradient(ellipse at 80% 80%, var(--glow-blue) 0%, transparent 50%),
+                radial-gradient(ellipse at 40% 60%, var(--glow-gold) 0%, transparent 40%);
+            opacity: 0.3;
+            animation: nebulaPulse 15s ease-in-out infinite;
             pointer-events: none;
             z-index: -1;
         }
 
-        /* Royal Header - Grand presence */
-        .palace-header {
+        @keyframes starfield {
+            0% { transform: translateY(0); }
+            100% { transform: translateY(-400px); }
+        }
+
+        @keyframes nebulaPulse {
+            0%, 100% { opacity: 0.2; }
+            50% { opacity: 0.4; }
+        }
+
+        /* Cosmic Navigation Bar */
+        .cosmic-header {
             position: fixed;
             top: 0;
             width: 100%;
-            height: 8px;
+            height: 4px;
             background: linear-gradient(90deg, 
-                var(--royal-gold) 0%, 
-                var(--deep-gold) 25%, 
-                var(--royal-purple) 50%, 
-                var(--deep-gold) 75%, 
-                var(--royal-gold) 100%);
+                var(--comet-cyan) 0%, 
+                var(--star-blue) 25%, 
+                var(--galaxy-violet) 50%, 
+                var(--star-blue) 75%, 
+                var(--comet-cyan) 100%);
             z-index: 1000;
-            box-shadow: 0 2px 10px var(--shadow-gold);
-            animation: royalShimmer 6s ease-in-out infinite;
+            box-shadow: 0 0 20px var(--glow-blue);
+            animation: cosmicShimmer 8s ease-in-out infinite;
         }
 
-        @keyframes royalShimmer {
-            0%, 100% { opacity: 0.8; }
-            50% { opacity: 1; box-shadow: 0 2px 20px var(--shadow-gold); }
+        @keyframes cosmicShimmer {
+            0%, 100% { 
+                opacity: 0.8; 
+                box-shadow: 0 0 20px var(--glow-blue); 
+            }
+            33% { 
+                opacity: 1; 
+                box-shadow: 0 0 30px var(--glow-purple), 0 0 40px var(--galaxy-violet); 
+            }
+            66% { 
+                opacity: 1; 
+                box-shadow: 0 0 30px var(--glow-gold), 0 0 40px var(--star-gold); 
+            }
         }
 
-        /* Main Palace Container */
-        .palace-container {
+        /* Main Cosmic Observatory Container */
+        .cosmic-observatory {
             max-width: 1200px;
             margin: 0 auto;
             padding: 40px 60px 60px;
@@ -96,533 +142,775 @@
             position: relative;
         }
 
-        .palace-container::before {
+        .cosmic-observatory::before {
             content: '';
             position: absolute;
             top: 20px;
             left: 20px;
             right: 20px;
             bottom: 20px;
-            border: 3px solid var(--royal-gold);
-            border-radius: 20px;
+            border: 2px solid var(--star-blue);
+            border-radius: 30px;
             box-shadow: 
-                inset 0 0 20px var(--shadow-gold),
-                0 0 30px var(--shadow-gold);
+                inset 0 0 30px var(--glow-blue),
+                0 0 40px var(--glow-blue),
+                0 0 60px var(--glow-purple);
             pointer-events: none;
             z-index: -1;
+            animation: observatoryGlow 12s ease-in-out infinite;
         }
 
-        /* Royal Profile Section */
-        .royal-presence {
+        @keyframes observatoryGlow {
+            0%, 100% { 
+                border-color: var(--star-blue);
+                box-shadow: 
+                    inset 0 0 30px var(--glow-blue),
+                    0 0 40px var(--glow-blue);
+            }
+            33% { 
+                border-color: var(--galaxy-violet);
+                box-shadow: 
+                    inset 0 0 30px var(--glow-purple),
+                    0 0 40px var(--glow-purple);
+            }
+            66% { 
+                border-color: var(--star-gold);
+                box-shadow: 
+                    inset 0 0 30px var(--glow-gold),
+                    0 0 40px var(--glow-gold);
+            }
+        }
+
+        /* Celestial Profile Section */
+        .celestial-presence {
             text-align: center;
             margin-bottom: 80px;
             padding: 60px 0;
             position: relative;
-            animation: grandEntrance 3s ease-out;
+            animation: stellarEntrance 3s ease-out;
         }
 
-        .royal-presence::before {
-            content: '♔';
+        .celestial-presence::before {
+            content: '✦';
             position: absolute;
             top: 20px;
             left: 50%;
             transform: translateX(-50%);
-            font-size: 2rem;
-            color: var(--royal-gold);
-            animation: crownGlow 4s ease-in-out infinite;
+            font-size: 2.5rem;
+            color: var(--star-gold);
+            animation: starPulse 4s ease-in-out infinite;
         }
 
-        .royal-presence::after {
+        .celestial-presence::after {
             content: '';
             position: absolute;
             bottom: 0;
             left: 50%;
             transform: translateX(-50%);
-            width: 200px;
+            width: 300px;
             height: 2px;
-            background: linear-gradient(90deg, transparent, var(--royal-gold), transparent);
+            background: linear-gradient(90deg, 
+                transparent, 
+                var(--comet-cyan), 
+                var(--star-blue), 
+                var(--galaxy-violet), 
+                var(--star-blue), 
+                var(--comet-cyan), 
+                transparent);
+            animation: cometTrail 6s ease-in-out infinite;
         }
 
-        @keyframes grandEntrance {
-            0% { opacity: 0; transform: translateY(50px) scale(0.9); }
-            100% { opacity: 1; transform: translateY(0) scale(1); }
+        @keyframes stellarEntrance {
+            0% { 
+                opacity: 0; 
+                transform: translateY(50px) scale(0.9); 
+                filter: blur(10px);
+            }
+            100% { 
+                opacity: 1; 
+                transform: translateY(0) scale(1); 
+                filter: blur(0);
+            }
         }
 
-        @keyframes crownGlow {
-            0%, 100% { opacity: 0.6; text-shadow: 0 0 10px var(--royal-gold); }
-            50% { opacity: 1; text-shadow: 0 0 20px var(--royal-gold), 0 0 30px var(--deep-gold); }
+        @keyframes starPulse {
+            0%, 100% { 
+                opacity: 0.7; 
+                text-shadow: 0 0 15px var(--star-gold), 0 0 30px var(--star-gold); 
+                transform: translateX(-50%) scale(1);
+            }
+            50% { 
+                opacity: 1; 
+                text-shadow: 0 0 25px var(--star-gold), 0 0 40px var(--star-gold), 0 0 60px var(--planet-orange); 
+                transform: translateX(-50%) scale(1.1);
+            }
         }
 
-        .royal-portrait {
-            width: 250px;
-            height: 250px;
+        @keyframes cometTrail {
+            0%, 100% { opacity: 0.6; }
+            50% { opacity: 1; box-shadow: 0 0 20px var(--glow-blue); }
+        }
+
+        .stellar-portrait {
+            width: 280px;
+            height: 280px;
             border-radius: 50%;
             margin: 0 auto 50px;
             position: relative;
             overflow: hidden;
-            border: 6px solid var(--royal-gold);
+            border: 4px solid var(--star-blue);
             box-shadow: 
-                0 0 30px var(--shadow-gold),
-                inset 0 0 20px rgba(212, 175, 55, 0.1);
+                0 0 40px var(--glow-blue),
+                0 0 60px var(--glow-purple),
+                inset 0 0 30px rgba(135, 206, 235, 0.1);
             transition: all 1s ease;
-            animation: portraitGlow 8s ease-in-out infinite;
+            animation: stellarOrbit 15s ease-in-out infinite;
         }
 
-        .royal-portrait:hover {
-            transform: scale(1.05);
+        .stellar-portrait:hover {
+            transform: scale(1.08);
             box-shadow: 
-                0 0 50px var(--shadow-gold),
-                0 0 80px var(--shadow-purple),
-                inset 0 0 30px rgba(212, 175, 55, 0.2);
+                0 0 60px var(--glow-blue),
+                0 0 80px var(--glow-purple),
+                0 0 100px var(--glow-gold),
+                inset 0 0 40px rgba(135, 206, 235, 0.2);
         }
 
-        .royal-portrait img {
+        .stellar-portrait img {
             width: 100%;
             height: 100%;
             object-fit: cover;
-            filter: sepia(20%) saturate(1.2) contrast(1.1);
+            filter: brightness(1.1) contrast(1.2) saturate(1.1) hue-rotate(10deg);
             transition: filter 0.8s ease;
         }
 
-        .royal-portrait:hover img {
-            filter: sepia(30%) saturate(1.4) contrast(1.2) brightness(1.1);
+        .stellar-portrait:hover img {
+            filter: brightness(1.2) contrast(1.3) saturate(1.2) hue-rotate(15deg);
         }
 
-        .royal-portrait::before {
+        /* Orbital rings */
+        .stellar-portrait::before {
             content: '';
             position: absolute;
-            top: -10px;
-            left: -10px;
-            right: -10px;
-            bottom: -10px;
-            border: 2px solid var(--ornate-bronze);
+            top: -15px;
+            left: -15px;
+            right: -15px;
+            bottom: -15px;
+            border: 2px solid var(--comet-cyan);
             border-radius: 50%;
-            opacity: 0.6;
+            opacity: 0.4;
+            animation: orbitRotate 20s linear infinite;
         }
 
-        .royal-portrait::after {
+        .stellar-portrait::after {
             content: '';
             position: absolute;
             top: 0;
             left: 0;
             right: 0;
             bottom: 0;
-            background: linear-gradient(45deg, 
-                transparent 30%, 
-                rgba(212, 175, 55, 0.2) 50%, 
-                transparent 70%);
-            animation: royalShimmer 4s ease-in-out infinite;
+            background: conic-gradient(
+                from 0deg,
+                transparent 0deg,
+                rgba(135, 206, 235, 0.3) 60deg,
+                rgba(138, 43, 226, 0.3) 120deg,
+                rgba(255, 215, 0, 0.3) 180deg,
+                rgba(0, 255, 255, 0.3) 240deg,
+                rgba(135, 206, 235, 0.3) 300deg,
+                transparent 360deg
+            );
+            animation: stellarRotation 8s linear infinite;
+            border-radius: 50%;
         }
 
-        @keyframes portraitGlow {
-            0%, 100% { border-color: var(--royal-gold); }
-            33% { border-color: var(--royal-purple); }
-            66% { border-color: var(--ornate-bronze); }
+        @keyframes stellarOrbit {
+            0%, 100% { 
+                border-color: var(--star-blue);
+                box-shadow: 
+                    0 0 40px var(--glow-blue),
+                    0 0 60px var(--glow-purple);
+            }
+            25% { 
+                border-color: var(--galaxy-violet);
+                box-shadow: 
+                    0 0 40px var(--glow-purple),
+                    0 0 60px var(--glow-blue);
+            }
+            50% { 
+                border-color: var(--star-gold);
+                box-shadow: 
+                    0 0 40px var(--glow-gold),
+                    0 0 60px var(--glow-blue);
+            }
+            75% { 
+                border-color: var(--comet-cyan);
+                box-shadow: 
+                    0 0 40px var(--glow-blue),
+                    0 0 60px var(--glow-purple);
+            }
         }
 
-        @keyframes royalShimmer {
-            0%, 100% { transform: translateX(-100%) rotate(0deg); opacity: 0; }
-            50% { transform: translateX(100%) rotate(180deg); opacity: 0.3; }
+        @keyframes orbitRotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
         }
 
-        .royal-name {
-            font-family: 'Playfair Display', serif;
-            font-size: 3.5rem;
+        @keyframes stellarRotation {
+            0% { transform: rotate(0deg); opacity: 0.3; }
+            50% { opacity: 0.5; }
+            100% { transform: rotate(360deg); opacity: 0.3; }
+        }
+
+        .cosmic-name {
+            font-family: 'Orbitron', 'Arial Black', sans-serif;
+            font-size: 3.8rem;
             font-weight: 700;
-            letter-spacing: 0.05em;
+            letter-spacing: 0.08em;
             margin-bottom: 30px;
-            color: var(--text-dark);
-            text-shadow: 2px 2px 4px var(--shadow-gold);
+            color: var(--text-bright);
+            text-shadow: 
+                0 0 10px var(--glow-blue),
+                0 0 20px var(--glow-blue),
+                0 0 30px var(--star-blue);
             position: relative;
-            animation: royalGlow 6s ease-in-out infinite;
+            animation: cosmicGlow 8s ease-in-out infinite;
         }
 
-        .royal-name::before {
+        .cosmic-name::before {
             content: '';
             position: absolute;
-            top: -10px;
-            left: -20px;
-            right: -20px;
-            bottom: -10px;
+            top: -15px;
+            left: -30px;
+            right: -30px;
+            bottom: -15px;
             background: linear-gradient(45deg, 
                 transparent, 
-                var(--shadow-gold), 
+                var(--glow-blue), 
                 transparent, 
-                var(--shadow-purple), 
+                var(--glow-purple), 
+                transparent,
+                var(--glow-gold),
                 transparent);
             z-index: -1;
-            border-radius: 10px;
-            opacity: 0.3;
-            animation: backgroundShift 8s ease-in-out infinite;
+            border-radius: 15px;
+            opacity: 0.2;
+            animation: cosmicShift 10s ease-in-out infinite;
         }
 
-        .royal-name .letter {
+        .cosmic-name .letter {
             display: inline-block;
-            animation: letterRise 0.6s ease-out forwards;
-            animation-delay: calc(var(--i) * 0.1s);
-            transform: translateY(20px);
+            animation: stellarRise 0.8s ease-out forwards;
+            animation-delay: calc(var(--i) * 0.12s);
+            transform: translateY(30px) rotateX(90deg);
             opacity: 0;
         }
 
-        @keyframes letterRise {
-            0% { transform: translateY(20px); opacity: 0; }
-            100% { transform: translateY(0); opacity: 1; }
-        }
-
-        @keyframes royalGlow {
-            0%, 100% { 
-                color: var(--text-dark);
-                text-shadow: 2px 2px 4px var(--shadow-gold);
+        @keyframes stellarRise {
+            0% { 
+                transform: translateY(30px) rotateX(90deg); 
+                opacity: 0; 
             }
             50% { 
-                color: var(--text-royal);
-                text-shadow: 2px 2px 8px var(--shadow-gold), 0 0 15px var(--royal-gold);
+                transform: translateY(-5px) rotateX(0deg); 
+                opacity: 0.8; 
+            }
+            100% { 
+                transform: translateY(0) rotateX(0deg); 
+                opacity: 1; 
             }
         }
 
-        @keyframes backgroundShift {
-            0%, 100% { opacity: 0.2; }
-            50% { opacity: 0.4; }
+        @keyframes cosmicGlow {
+            0%, 100% { 
+                color: var(--text-bright);
+                text-shadow: 
+                    0 0 10px var(--glow-blue),
+                    0 0 20px var(--glow-blue);
+            }
+            25% { 
+                color: var(--star-blue);
+                text-shadow: 
+                    0 0 15px var(--glow-blue),
+                    0 0 25px var(--glow-blue),
+                    0 0 35px var(--star-blue);
+            }
+            50% { 
+                color: var(--star-gold);
+                text-shadow: 
+                    0 0 15px var(--glow-gold),
+                    0 0 25px var(--glow-gold),
+                    0 0 35px var(--star-gold);
+            }
+            75% { 
+                color: var(--galaxy-violet);
+                text-shadow: 
+                    0 0 15px var(--glow-purple),
+                    0 0 25px var(--glow-purple),
+                    0 0 35px var(--galaxy-violet);
+            }
         }
 
-        .royal-title {
-            font-family: 'Playfair Display', serif;
-            font-size: 1.4rem;
-            font-weight: 500;
-            color: var(--text-royal);
+        @keyframes cosmicShift {
+            0%, 100% { opacity: 0.1; }
+            50% { opacity: 0.3; }
+        }
+
+        .stellar-title {
+            font-family: 'Exo 2', sans-serif;
+            font-size: 1.3rem;
+            font-weight: 400;
+            color: var(--text-cosmic);
             margin-bottom: 50px;
             font-style: italic;
             position: relative;
+            text-shadow: 0 0 10px var(--glow-purple);
         }
 
-        .royal-title::before,
-        .royal-title::after {
-            content: '❦';
+        .stellar-title::before,
+        .stellar-title::after {
+            content: '✦';
             position: absolute;
             top: 50%;
             transform: translateY(-50%);
-            color: var(--royal-gold);
-            font-size: 1.2rem;
-            animation: ornamentGlow 4s ease-in-out infinite;
+            color: var(--star-gold);
+            font-size: 1.5rem;
+            animation: stellarOrnament 5s ease-in-out infinite;
         }
 
-        .royal-title::before {
-            left: -40px;
+        .stellar-title::before {
+            left: -50px;
+            animation-delay: 0s;
         }
 
-        .royal-title::after {
-            right: -40px;
+        .stellar-title::after {
+            right: -50px;
+            animation-delay: 2.5s;
         }
 
-        @keyframes ornamentGlow {
-            0%, 100% { opacity: 0.6; }
-            50% { opacity: 1; text-shadow: 0 0 10px var(--royal-gold); }
+        @keyframes stellarOrnament {
+            0%, 100% { 
+                opacity: 0.5; 
+                transform: translateY(-50%) scale(1) rotate(0deg);
+            }
+            50% { 
+                opacity: 1; 
+                text-shadow: 0 0 15px var(--star-gold), 0 0 25px var(--star-gold);
+                transform: translateY(-50%) scale(1.2) rotate(180deg);
+            }
         }
 
-        /* Royal Navigation */
-        .royal-nav {
+        /* Cosmic Navigation */
+        .cosmic-nav {
             display: flex;
             justify-content: center;
-            gap: 80px;
+            gap: 60px;
             margin-bottom: 60px;
             position: relative;
         }
 
-        .royal-nav::before {
+        .cosmic-nav::before {
             content: '';
             position: absolute;
             top: 50%;
             left: 0;
             right: 0;
-            height: 1px;
+            height: 2px;
             background: linear-gradient(90deg, 
                 transparent, 
-                var(--royal-gold), 
-                var(--royal-purple), 
-                var(--royal-gold), 
+                var(--comet-cyan), 
+                var(--star-blue), 
+                var(--galaxy-violet), 
+                var(--star-blue), 
+                var(--comet-cyan), 
                 transparent);
             z-index: -1;
+            animation: navPulse 6s ease-in-out infinite;
         }
 
-        .royal-link {
-            color: var(--text-royal);
+        @keyframes navPulse {
+            0%, 100% { opacity: 0.4; }
+            50% { opacity: 0.8; box-shadow: 0 0 20px var(--glow-blue); }
+        }
+
+        .cosmic-link {
+            color: var(--text-light);
             text-decoration: none;
-            font-weight: 600;
+            font-weight: 500;
             font-size: 1.1rem;
-            padding: 15px 25px;
+            padding: 12px 24px;
             position: relative;
             transition: all 0.6s ease;
             border: 2px solid transparent;
-            border-radius: 25px;
-            background: rgba(212, 175, 55, 0.1);
-            backdrop-filter: blur(5px);
+            border-radius: 30px;
+            background: rgba(26, 26, 46, 0.6);
+            backdrop-filter: blur(10px);
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            font-family: 'Orbitron', sans-serif;
         }
 
-        .royal-link:hover {
-            color: var(--palace-cream);
-            background: linear-gradient(45deg, var(--royal-purple), var(--royal-gold));
-            border-color: var(--royal-gold);
-            box-shadow: 0 5px 20px var(--shadow-purple);
-            transform: translateY(-3px);
+        .cosmic-link:hover {
+            color: var(--text-bright);
+            background: linear-gradient(45deg, var(--galaxy-violet), var(--star-blue));
+            border-color: var(--comet-cyan);
+            box-shadow: 
+                0 0 20px var(--glow-blue),
+                0 0 30px var(--glow-purple);
+            transform: translateY(-5px);
+            text-shadow: 0 0 10px var(--glow-blue);
         }
 
-        .royal-link::before {
+        .cosmic-link::before {
             content: '';
             position: absolute;
-            top: -2px;
-            left: -2px;
-            right: -2px;
-            bottom: -2px;
-            background: linear-gradient(45deg, var(--royal-gold), var(--royal-purple), var(--royal-gold));
-            border-radius: 25px;
+            top: -3px;
+            left: -3px;
+            right: -3px;
+            bottom: -3px;
+            background: linear-gradient(45deg, 
+                var(--comet-cyan), 
+                var(--star-blue), 
+                var(--galaxy-violet), 
+                var(--star-gold));
+            border-radius: 30px;
             z-index: -1;
             opacity: 0;
             transition: opacity 0.6s ease;
         }
 
-        .royal-link:hover::before {
+        .cosmic-link:hover::before {
             opacity: 1;
+            animation: linkOrbit 2s linear infinite;
         }
 
-        /* Royal Content Sections */
-        .palace-section {
+        @keyframes linkOrbit {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        /* Cosmic Content Sections */
+        .cosmic-section {
             margin-bottom: 120px;
             opacity: 0;
-            animation: royalReveal 1.5s ease-out forwards;
-            animation-delay: calc(var(--delay) * 0.4s);
+            animation: cosmicReveal 2s ease-out forwards;
+            animation-delay: calc(var(--delay) * 0.5s);
             position: relative;
-            padding: 40px;
-            background: rgba(248, 246, 240, 0.6);
-            border-radius: 20px;
-            border: 2px solid var(--royal-gold);
+            padding: 50px;
+            background: rgba(26, 26, 46, 0.4);
+            border-radius: 25px;
+            border: 2px solid var(--star-blue);
             box-shadow: 
-                0 10px 30px rgba(212, 175, 55, 0.1),
-                inset 0 1px 0 rgba(255, 255, 255, 0.8);
+                0 15px 40px rgba(135, 206, 235, 0.1),
+                0 0 30px var(--glow-blue),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
+            backdrop-filter: blur(15px);
         }
 
-        .palace-section::before {
+        .cosmic-section::before {
             content: '';
             position: absolute;
-            top: -5px;
-            left: -5px;
-            right: -5px;
-            bottom: -5px;
+            top: -3px;
+            left: -3px;
+            right: -3px;
+            bottom: -3px;
             background: linear-gradient(45deg, 
-                var(--royal-gold), 
-                var(--royal-purple), 
-                var(--ornate-bronze), 
-                var(--royal-gold));
-            border-radius: 25px;
+                var(--comet-cyan), 
+                var(--star-blue), 
+                var(--galaxy-violet), 
+                var(--star-gold),
+                var(--star-blue));
+            border-radius: 28px;
             z-index: -1;
             opacity: 0.3;
+            animation: sectionAura 12s ease-in-out infinite;
         }
 
-        @keyframes royalReveal {
-            0% { opacity: 0; transform: translateY(50px) scale(0.95); }
-            100% { opacity: 1; transform: translateY(0) scale(1); }
+        @keyframes cosmicReveal {
+            0% { 
+                opacity: 0; 
+                transform: translateY(60px) scale(0.9) rotateX(15deg); 
+                filter: blur(10px);
+            }
+            100% { 
+                opacity: 1; 
+                transform: translateY(0) scale(1) rotateX(0deg); 
+                filter: blur(0);
+            }
         }
 
-        .section-royal {
-            font-family: 'Playfair Display', serif;
-            font-size: 2.2rem;
-            font-weight: 700;
-            color: var(--text-royal);
+        @keyframes sectionAura {
+            0%, 100% { opacity: 0.2; }
+            50% { opacity: 0.4; }
+        }
+
+        .section-cosmic {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 2.4rem;
+            font-weight: 600;
+            color: var(--text-bright);
             margin-bottom: 50px;
             text-align: center;
             position: relative;
-            text-shadow: 1px 1px 2px var(--shadow-gold);
+            text-shadow: 
+                0 0 10px var(--glow-blue),
+                0 0 20px var(--glow-blue);
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
         }
 
-        .section-royal::before,
-        .section-royal::after {
+        .section-cosmic::before,
+        .section-cosmic::after {
             content: '';
             position: absolute;
             top: 50%;
-            width: 100px;
-            height: 3px;
+            width: 120px;
+            height: 2px;
             background: linear-gradient(90deg, 
                 transparent, 
-                var(--royal-gold), 
-                var(--royal-purple), 
-                var(--royal-gold), 
+                var(--comet-cyan), 
+                var(--star-blue), 
+                var(--galaxy-violet), 
+                var(--star-blue), 
+                var(--comet-cyan), 
                 transparent);
             border-radius: 2px;
+            animation: sectionPulse 4s ease-in-out infinite;
         }
 
-        .section-royal::before {
-            left: -130px;
+        .section-cosmic::before {
+            left: -150px;
         }
 
-        .section-royal::after {
-            right: -130px;
+        .section-cosmic::after {
+            right: -150px;
         }
 
-        .section-royal::after {
-            content: '♔';
+        /* Replace one of the lines with a rotating star */
+        .section-cosmic:nth-child(odd)::after {
+            content: '✦';
             width: auto;
             height: auto;
-            right: -50px;
+            right: -60px;
             top: 50%;
             transform: translateY(-50%);
             background: none;
-            color: var(--royal-gold);
-            font-size: 1.5rem;
-            animation: crownSpin 10s linear infinite;
+            color: var(--star-gold);
+            font-size: 1.8rem;
+            animation: stellarSpin 8s linear infinite;
         }
 
-        @keyframes crownSpin {
-            0% { transform: translateY(-50%) rotate(0deg); }
-            100% { transform: translateY(-50%) rotate(360deg); }
+        @keyframes stellarSpin {
+            0% { 
+                transform: translateY(-50%) rotate(0deg); 
+                text-shadow: 0 0 10px var(--star-gold);
+            }
+            50% { 
+                text-shadow: 0 0 20px var(--star-gold), 0 0 30px var(--star-gold);
+            }
+            100% { 
+                transform: translateY(-50%) rotate(360deg); 
+                text-shadow: 0 0 10px var(--star-gold);
+            }
         }
 
-        /* Palace columns decoration */
-        .palace-section::after {
+        @keyframes sectionPulse {
+            0%, 100% { opacity: 0.6; }
+            50% { opacity: 1; box-shadow: 0 0 15px var(--glow-blue); }
+        }
+
+        /* Cosmic section decoration */
+        .cosmic-section::after {
             content: '';
             position: absolute;
             top: 0;
             bottom: 0;
-            left: 10px;
-            width: 8px;
+            left: 15px;
+            width: 6px;
             background: linear-gradient(180deg, 
-                var(--royal-gold) 0%, 
-                var(--ornate-bronze) 50%, 
-                var(--royal-gold) 100%);
-            border-radius: 4px;
-            opacity: 0.6;
+                var(--comet-cyan) 0%, 
+                var(--star-blue) 25%,
+                var(--galaxy-violet) 50%,
+                var(--star-gold) 75%,
+                var(--comet-cyan) 100%);
+            border-radius: 3px;
+            opacity: 0.5;
+            animation: cosmicBar 8s ease-in-out infinite;
         }
 
-        .royal-content {
+        @keyframes cosmicBar {
+            0%, 100% { opacity: 0.4; }
+            50% { opacity: 0.7; box-shadow: 0 0 10px var(--glow-blue); }
+        }
+
+        .cosmic-content {
             max-width: 900px;
             margin: 0 auto;
             font-size: 1.1rem;
-            line-height: 1.9;
-            color: var(--text-dark);
+            line-height: 1.8;
+            color: var(--text-light);
             text-align: justify;
             position: relative;
         }
 
-        .royal-content::before {
+        .cosmic-content::before {
             content: '';
             position: absolute;
             top: 0;
-            left: -20px;
-            width: 4px;
+            left: -25px;
+            width: 3px;
             height: 100%;
             background: linear-gradient(180deg, 
-                var(--royal-gold), 
-                var(--royal-purple), 
-                var(--ornate-bronze));
+                var(--comet-cyan), 
+                var(--star-blue), 
+                var(--galaxy-violet),
+                var(--star-gold));
             border-radius: 2px;
+            animation: contentGlow 6s ease-in-out infinite;
         }
 
-        .royal-content p {
-            margin-bottom: 28px;
-            text-indent: 2em;
+        @keyframes contentGlow {
+            0%, 100% { opacity: 0.6; }
+            50% { opacity: 1; box-shadow: 0 0 10px var(--glow-blue); }
+        }
+
+        .cosmic-content p {
+            margin-bottom: 25px;
+            text-indent: 1.5em;
             position: relative;
         }
 
-        .royal-content p:first-of-type::first-letter {
-            font-family: 'Playfair Display', serif;
-            font-size: 4rem;
-            font-weight: 700;
+        .cosmic-content p:first-of-type::first-letter {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 4.5rem;
+            font-weight: 900;
             float: left;
-            line-height: 3rem;
-            margin: 0.2rem 0.5rem 0 0;
-            color: var(--royal-gold);
-            text-shadow: 2px 2px 4px var(--shadow-gold);
-            border: 2px solid var(--royal-gold);
-            padding: 0.5rem;
-            border-radius: 8px;
+            line-height: 3.5rem;
+            margin: 0.1rem 0.6rem 0 0;
+            color: var(--star-gold);
+            text-shadow: 
+                0 0 10px var(--glow-gold),
+                0 0 20px var(--glow-gold);
+            border: 2px solid var(--star-blue);
+            padding: 0.4rem 0.6rem;
+            border-radius: 12px;
             background: linear-gradient(45deg, 
-                rgba(212, 175, 55, 0.1), 
-                rgba(102, 51, 153, 0.1));
+                rgba(135, 206, 235, 0.1), 
+                rgba(138, 43, 226, 0.1));
+            animation: firstLetterGlow 4s ease-in-out infinite;
         }
 
-        .royal-content a {
-            color: var(--royal-purple);
+        @keyframes firstLetterGlow {
+            0%, 100% { 
+                border-color: var(--star-blue);
+                text-shadow: 
+                    0 0 10px var(--glow-gold),
+                    0 0 20px var(--glow-gold);
+            }
+            50% { 
+                border-color: var(--star-gold);
+                text-shadow: 
+                    0 0 15px var(--glow-gold),
+                    0 0 25px var(--glow-gold),
+                    0 0 35px var(--star-gold);
+            }
+        }
+
+        .cosmic-content a {
+            color: var(--star-blue);
             text-decoration: none;
             border-bottom: 2px solid transparent;
             transition: all 0.4s ease;
-            font-weight: 600;
+            font-weight: 500;
             position: relative;
         }
 
-        .royal-content a:hover {
-            color: var(--royal-gold);
-            border-bottom-color: var(--royal-gold);
-            text-shadow: 0 0 5px var(--shadow-gold);
+        .cosmic-content a:hover {
+            color: var(--comet-cyan);
+            border-bottom-color: var(--comet-cyan);
+            text-shadow: 0 0 8px var(--glow-blue);
         }
 
-        .royal-content a::before {
+        .cosmic-content a::before {
             content: '';
             position: absolute;
             top: 0;
-            left: -2px;
-            right: -2px;
+            left: -3px;
+            right: -3px;
             bottom: 0;
             background: linear-gradient(45deg, 
-                rgba(212, 175, 55, 0.1), 
-                rgba(102, 51, 153, 0.1));
-            border-radius: 3px;
+                rgba(135, 206, 235, 0.1), 
+                rgba(0, 255, 255, 0.1));
+            border-radius: 4px;
             z-index: -1;
             opacity: 0;
             transition: opacity 0.4s ease;
         }
 
-        .royal-content a:hover::before {
+        .cosmic-content a:hover::before {
             opacity: 1;
         }
 
-        /* Royal Experience Lists */
-        .experience-royal {
+        /* Cosmic Experience Lists */
+        .experience-cosmic {
             list-style: none;
             padding: 0;
-            max-width: 800px;
+            max-width: 850px;
             margin: 0 auto;
         }
 
-        .experience-royal h3 {
-            font-family: 'Playfair Display', serif;
-            font-size: 1.6rem;
-            color: var(--text-royal);
-            margin: 40px 0 25px 0;
+        .experience-cosmic h3 {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.7rem;
+            color: var(--text-bright);
+            margin: 45px 0 30px 0;
             font-weight: 600;
             position: relative;
             text-align: center;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            text-shadow: 0 0 10px var(--glow-blue);
         }
 
-        .experience-royal h3::before {
-            content: '◆';
+        .experience-cosmic h3::before {
+            content: '✦';
             position: absolute;
-            left: -30px;
-            color: var(--royal-gold);
-            animation: diamondSparkle 3s ease-in-out infinite;
+            left: -40px;
+            color: var(--star-gold);
+            animation: stellarSparkle 4s ease-in-out infinite;
         }
 
-        .experience-royal h3::after {
-            content: '◆';
+        .experience-cosmic h3::after {
+            content: '✦';
             position: absolute;
-            right: -30px;
-            color: var(--royal-gold);
-            animation: diamondSparkle 3s ease-in-out infinite 1.5s;
+            right: -40px;
+            color: var(--comet-cyan);
+            animation: stellarSparkle 4s ease-in-out infinite 2s;
         }
 
-        @keyframes diamondSparkle {
-            0%, 100% { opacity: 0.6; transform: scale(1); }
-            50% { opacity: 1; transform: scale(1.2); text-shadow: 0 0 10px var(--royal-gold); }
+        @keyframes stellarSparkle {
+            0%, 100% { 
+                opacity: 0.5; 
+                transform: scale(1) rotate(0deg); 
+            }
+            50% { 
+                opacity: 1; 
+                transform: scale(1.3) rotate(180deg); 
+                text-shadow: 0 0 15px currentColor, 0 0 25px currentColor; 
+            }
         }
 
         .experience-item {
-            padding: 25px 30px;
-            margin: 15px 0;
-            border: 2px solid var(--royal-gold);
-            border-radius: 15px;
+            padding: 20px 25px;
+            margin: 12px 0;
+            border: 2px solid var(--star-blue);
+            border-radius: 18px;
             background: linear-gradient(135deg, 
-                rgba(248, 246, 240, 0.8), 
-                rgba(212, 175, 55, 0.05));
-            transition: all 0.5s ease;
+                rgba(26, 26, 46, 0.6), 
+                rgba(135, 206, 235, 0.05));
+            transition: all 0.6s ease;
             position: relative;
             overflow: hidden;
+            backdrop-filter: blur(10px);
         }
 
         .experience-item::before {
@@ -634,251 +922,329 @@
             height: 100%;
             background: linear-gradient(90deg, 
                 transparent, 
-                rgba(212, 175, 55, 0.2), 
+                rgba(135, 206, 235, 0.2), 
+                rgba(138, 43, 226, 0.2),
                 transparent);
-            transition: left 0.6s ease;
+            transition: left 0.8s ease;
         }
 
         .experience-item:hover {
-            transform: translateY(-5px);
-            box-shadow: 0 10px 30px var(--shadow-gold);
-            border-color: var(--royal-purple);
+            transform: translateY(-8px) translateX(5px);
+            box-shadow: 
+                0 15px 40px var(--glow-blue),
+                0 0 30px var(--glow-purple);
+            border-color: var(--comet-cyan);
+            background: linear-gradient(135deg, 
+                rgba(26, 26, 46, 0.8), 
+                rgba(135, 206, 235, 0.1));
         }
 
         .experience-item:hover::before {
             left: 100%;
         }
 
-        /* Royal Publications */
-        .publication-royal {
+        /* Cosmic Publications */
+        .publication-cosmic {
             font-style: italic;
-            color: var(--text-dark);
-            margin-bottom: 35px;
-            padding: 30px;
-            border: 2px solid var(--ornate-bronze);
-            border-radius: 12px;
+            color: var(--text-light);
+            margin-bottom: 30px;
+            padding: 25px 30px;
+            border: 2px solid var(--galaxy-violet);
+            border-radius: 15px;
             background: linear-gradient(135deg, 
-                rgba(205, 127, 50, 0.05), 
-                rgba(248, 246, 240, 0.8));
-            transition: all 0.5s ease;
+                rgba(138, 43, 226, 0.08), 
+                rgba(26, 26, 46, 0.6));
+            transition: all 0.6s ease;
             position: relative;
+            backdrop-filter: blur(8px);
         }
 
-        .publication-royal::before {
-            content: '📜';
+        .publication-cosmic::before {
+            content: '🌌';
             position: absolute;
             top: 15px;
             right: 20px;
-            font-size: 1.5rem;
-            opacity: 0.6;
+            font-size: 1.6rem;
+            opacity: 0.7;
+            animation: galaxyRotate 10s linear infinite;
         }
 
-        .publication-royal:hover {
-            transform: translateX(10px);
-            box-shadow: 0 8px 25px rgba(205, 127, 50, 0.2);
-            border-color: var(--royal-gold);
+        @keyframes galaxyRotate {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
         }
 
-        /* Royal Game of Life */
-        .game-palace {
-            background: linear-gradient(135deg, 
-                rgba(212, 175, 55, 0.1), 
-                rgba(102, 51, 153, 0.05));
-            border-radius: 20px;
-            padding: 50px;
-            margin: 100px 0;
-            text-align: center;
-            border: 3px solid var(--royal-gold);
+        .publication-cosmic:hover {
+            transform: translateX(15px) translateY(-5px);
             box-shadow: 
-                0 15px 40px var(--shadow-gold),
-                inset 0 1px 0 rgba(255, 255, 255, 0.8);
+                0 12px 35px rgba(138, 43, 226, 0.3),
+                0 0 25px var(--glow-purple);
+            border-color: var(--star-gold);
+            background: linear-gradient(135deg, 
+                rgba(138, 43, 226, 0.12), 
+                rgba(26, 26, 46, 0.8));
+        }
+
+        /* Cosmic Game of Life */
+        .game-observatory {
+            background: linear-gradient(135deg, 
+                rgba(135, 206, 235, 0.08), 
+                rgba(138, 43, 226, 0.06),
+                rgba(26, 26, 46, 0.4));
+            border-radius: 25px;
+            padding: 60px;
+            margin: 120px 0;
+            text-align: center;
+            border: 3px solid var(--star-blue);
+            box-shadow: 
+                0 20px 50px var(--glow-blue),
+                0 0 40px var(--glow-purple),
+                inset 0 1px 0 rgba(255, 255, 255, 0.1);
             position: relative;
             overflow: hidden;
+            backdrop-filter: blur(15px);
         }
 
-        .game-palace::before {
+        .game-observatory::before {
             content: '';
             position: absolute;
-            top: -50%;
-            left: -50%;
-            width: 200%;
-            height: 200%;
-            background: radial-gradient(circle, 
-                rgba(212, 175, 55, 0.1) 0%, 
-                transparent 70%);
-            animation: palaceGlow 8s ease-in-out infinite;
+            top: -60%;
+            left: -60%;
+            width: 220%;
+            height: 220%;
+            background: conic-gradient(
+                from 0deg,
+                rgba(135, 206, 235, 0.1) 0deg,
+                rgba(138, 43, 226, 0.1) 120deg,
+                rgba(255, 215, 0, 0.1) 240deg,
+                rgba(135, 206, 235, 0.1) 360deg
+            );
+            animation: observatoryRotation 20s linear infinite;
         }
 
-        @keyframes palaceGlow {
-            0%, 100% { transform: rotate(0deg); }
-            50% { transform: rotate(180deg); }
+        @keyframes observatoryRotation {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
         }
 
-        .game-title-royal {
-            font-family: 'Playfair Display', serif;
-            font-size: 1.8rem;
+        .game-title-cosmic {
+            font-family: 'Orbitron', sans-serif;
+            font-size: 1.9rem;
             font-weight: 600;
-            color: var(--text-royal);
+            color: var(--text-bright);
             margin-bottom: 40px;
             position: relative;
             z-index: 2;
+            text-shadow: 0 0 15px var(--glow-blue);
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
         }
 
-        .game-title-royal a {
-            color: var(--royal-purple);
+        .game-title-cosmic a {
+            color: var(--star-blue);
             text-decoration: none;
             transition: all 0.4s ease;
         }
 
-        .game-title-royal a:hover {
-            color: var(--royal-gold);
-            text-shadow: 0 0 10px var(--shadow-gold);
+        .game-title-cosmic a:hover {
+            color: var(--comet-cyan);
+            text-shadow: 0 0 15px var(--glow-blue), 0 0 25px var(--glow-blue);
         }
 
         #golCanvas {
             width: 100%;
-            height: 350px;
-            border: 4px solid var(--ornate-bronze);
-            background: var(--marble-white);
-            border-radius: 15px;
+            height: 380px;
+            border: 3px solid var(--star-blue);
+            background: var(--cosmic-deep);
+            border-radius: 20px;
             box-shadow: 
-                inset 0 0 20px rgba(205, 127, 50, 0.1),
-                0 5px 15px rgba(0, 0, 0, 0.1);
+                inset 0 0 30px rgba(135, 206, 235, 0.1),
+                0 0 25px var(--glow-blue),
+                0 8px 20px rgba(0, 0, 0, 0.3);
             position: relative;
             z-index: 2;
+            animation: canvasGlow 6s ease-in-out infinite;
         }
 
-        .score-royal {
+        @keyframes canvasGlow {
+            0%, 100% { 
+                border-color: var(--star-blue);
+                box-shadow: 
+                    inset 0 0 30px rgba(135, 206, 235, 0.1),
+                    0 0 25px var(--glow-blue);
+            }
+            50% { 
+                border-color: var(--comet-cyan);
+                box-shadow: 
+                    inset 0 0 30px rgba(0, 255, 255, 0.15),
+                    0 0 35px var(--glow-blue),
+                    0 0 45px var(--glow-purple);
+            }
+        }
+
+        .score-cosmic {
             display: flex;
             justify-content: center;
             align-items: center;
-            margin-top: 30px;
-            gap: 30px;
-            color: var(--text-royal);
-            font-size: 1.1rem;
-            font-weight: 600;
+            margin-top: 35px;
+            gap: 40px;
+            color: var(--text-bright);
+            font-size: 1.2rem;
+            font-weight: 500;
             position: relative;
             z-index: 2;
+            font-family: 'Orbitron', sans-serif;
         }
 
         .score-number {
-            color: var(--royal-gold);
+            color: var(--star-gold);
             font-weight: 700;
-            font-size: 1.3rem;
-            text-shadow: 0 0 5px var(--shadow-gold);
-            padding: 5px 15px;
-            border: 2px solid var(--royal-gold);
-            border-radius: 25px;
-            background: rgba(212, 175, 55, 0.1);
-            animation: scoreGlow 2s ease-in-out infinite;
+            font-size: 1.5rem;
+            text-shadow: 
+                0 0 10px var(--glow-gold),
+                0 0 20px var(--glow-gold);
+            padding: 8px 20px;
+            border: 2px solid var(--star-gold);
+            border-radius: 30px;
+            background: rgba(255, 215, 0, 0.1);
+            animation: scoreGlow 3s ease-in-out infinite;
+            backdrop-filter: blur(10px);
         }
 
         @keyframes scoreGlow {
-            0%, 100% { box-shadow: 0 0 5px var(--shadow-gold); }
-            50% { box-shadow: 0 0 15px var(--shadow-gold), 0 0 25px var(--royal-gold); }
+            0%, 100% { 
+                box-shadow: 0 0 10px var(--glow-gold);
+                transform: scale(1);
+            }
+            50% { 
+                box-shadow: 
+                    0 0 20px var(--glow-gold), 
+                    0 0 30px var(--star-gold),
+                    0 0 40px var(--star-gold);
+                transform: scale(1.05);
+            }
         }
 
-        .reset-royal {
-            background: linear-gradient(45deg, var(--royal-purple), var(--royal-gold));
-            border: 2px solid var(--royal-gold);
-            color: var(--palace-cream);
-            padding: 12px 30px;
-            border-radius: 25px;
+        .reset-cosmic {
+            background: linear-gradient(45deg, var(--galaxy-violet), var(--star-blue));
+            border: 2px solid var(--comet-cyan);
+            color: var(--text-bright);
+            padding: 14px 35px;
+            border-radius: 30px;
             font-size: 1rem;
             font-weight: 600;
             cursor: pointer;
-            transition: all 0.5s ease;
-            margin-top: 25px;
+            transition: all 0.6s ease;
+            margin-top: 30px;
             position: relative;
             z-index: 2;
             text-transform: uppercase;
-            letter-spacing: 1px;
+            letter-spacing: 1.5px;
+            font-family: 'Orbitron', sans-serif;
+            backdrop-filter: blur(10px);
         }
 
-        .reset-royal:hover {
-            background: linear-gradient(45deg, var(--royal-gold), var(--royal-purple));
-            transform: translateY(-3px);
-            box-shadow: 0 8px 25px var(--shadow-purple);
+        .reset-cosmic:hover {
+            background: linear-gradient(45deg, var(--star-blue), var(--galaxy-violet));
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 
+                0 10px 30px var(--glow-purple),
+                0 0 25px var(--glow-blue);
+            border-color: var(--star-gold);
         }
 
-        /* Royal CV Link */
-        .cv-royal {
+        /* Cosmic CV Link */
+        .cv-cosmic {
             position: fixed;
             bottom: 50px;
             right: 50px;
-            color: var(--palace-cream);
+            color: var(--text-bright);
             text-decoration: none;
             font-size: 1rem;
             font-weight: 600;
-            padding: 15px 25px;
-            background: linear-gradient(45deg, var(--royal-purple), var(--royal-gold));
-            border: 2px solid var(--royal-gold);
-            border-radius: 30px;
-            transition: all 0.5s ease;
-            box-shadow: 0 5px 15px var(--shadow-purple);
+            padding: 16px 28px;
+            background: linear-gradient(45deg, var(--galaxy-violet), var(--star-blue));
+            border: 2px solid var(--comet-cyan);
+            border-radius: 35px;
+            transition: all 0.6s ease;
+            box-shadow: 
+                0 8px 20px var(--glow-purple),
+                0 0 15px var(--glow-blue);
             z-index: 1000;
             text-transform: uppercase;
-            letter-spacing: 1px;
+            letter-spacing: 1.5px;
+            font-family: 'Orbitron', sans-serif;
+            backdrop-filter: blur(15px);
         }
 
-        .cv-royal:hover {
-            transform: translateY(-5px) scale(1.05);
-            box-shadow: 0 10px 30px var(--shadow-gold);
-            background: linear-gradient(45deg, var(--royal-gold), var(--royal-purple));
+        .cv-cosmic:hover {
+            transform: translateY(-8px) scale(1.08);
+            box-shadow: 
+                0 15px 40px var(--glow-blue),
+                0 0 30px var(--glow-purple),
+                0 0 50px var(--glow-gold);
+            background: linear-gradient(45deg, var(--star-blue), var(--galaxy-violet));
+            border-color: var(--star-gold);
         }
 
-        .cv-royal::before {
-            content: '👑';
-            margin-right: 8px;
-            animation: crownBounce 2s ease-in-out infinite;
+        .cv-cosmic::before {
+            content: '✦';
+            margin-right: 10px;
+            animation: stellarBounce 3s ease-in-out infinite;
         }
 
-        @keyframes crownBounce {
-            0%, 100% { transform: translateY(0); }
-            50% { transform: translateY(-2px); }
+        @keyframes stellarBounce {
+            0%, 100% { 
+                transform: translateY(0) rotate(0deg); 
+                text-shadow: 0 0 5px var(--star-gold);
+            }
+            50% { 
+                transform: translateY(-3px) rotate(180deg); 
+                text-shadow: 0 0 15px var(--star-gold), 0 0 25px var(--star-gold);
+            }
         }
 
-        /* Responsive Palace Design */
+        /* Responsive Cosmic Design */
         @media (max-width: 768px) {
-            .palace-container {
+            .cosmic-observatory {
                 padding: 30px 20px 40px;
             }
             
-            .royal-nav {
+            .cosmic-nav {
                 flex-direction: column;
                 gap: 20px;
                 text-align: center;
             }
             
-            .royal-link {
+            .cosmic-link {
                 padding: 12px 20px;
                 font-size: 1rem;
             }
             
-            .section-royal::before,
-            .section-royal::after {
+            .section-cosmic::before,
+            .section-cosmic::after {
                 display: none;
             }
             
-            .royal-name {
-                font-size: 2.5rem;
+            .cosmic-name {
+                font-size: 2.8rem;
             }
             
-            .royal-portrait {
-                width: 200px;
-                height: 200px;
+            .stellar-portrait {
+                width: 220px;
+                height: 220px;
             }
             
-            .palace-section {
-                padding: 25px;
+            .cosmic-section {
+                padding: 30px 20px;
                 margin-bottom: 80px;
             }
             
-            .game-palace {
-                padding: 30px 20px;
+            .game-observatory {
+                padding: 40px 20px;
             }
             
-            .cv-royal {
+            .cv-cosmic {
                 position: relative;
                 bottom: auto;
                 right: auto;
@@ -887,126 +1253,150 @@
                 margin-top: 60px;
             }
             
-            .royal-content::before {
+            .cosmic-content::before {
                 display: none;
             }
             
-            .royal-content p:first-of-type::first-letter {
-                font-size: 3rem;
-                line-height: 2.5rem;
+            .cosmic-content p:first-of-type::first-letter {
+                font-size: 3.5rem;
+                line-height: 2.8rem;
             }
         }
 
-        /* Royal floating elements */
-        .royal-particle {
+        /* Cosmic floating elements */
+        .cosmic-particle {
             position: fixed;
-            width: 8px;
-            height: 8px;
-            background: var(--royal-gold);
+            width: 6px;
+            height: 6px;
+            background: var(--star-white);
             border-radius: 50%;
             pointer-events: none;
-            animation: royalFloat 25s linear infinite;
-            opacity: 0.5;
-            box-shadow: 0 0 15px var(--royal-gold);
+            animation: cosmicFloat 30s linear infinite;
+            opacity: 0.6;
+            box-shadow: 0 0 12px var(--star-white);
         }
 
-        .royal-particle:nth-child(2n) {
-            background: var(--royal-purple);
-            box-shadow: 0 0 10px var(--royal-purple);
-            animation-duration: 30s;
-        }
-
-        .royal-particle:nth-child(3n) {
-            background: var(--ornate-bronze);
-            box-shadow: 0 0 10px var(--ornate-bronze);
+        .cosmic-particle:nth-child(2n) {
+            background: var(--star-blue);
+            box-shadow: 0 0 10px var(--star-blue);
             animation-duration: 35s;
+            width: 4px;
+            height: 4px;
         }
 
-        @keyframes royalFloat {
+        .cosmic-particle:nth-child(3n) {
+            background: var(--star-gold);
+            box-shadow: 0 0 15px var(--star-gold);
+            animation-duration: 40s;
+            width: 8px;
+            height: 8px;
+        }
+
+        .cosmic-particle:nth-child(4n) {
+            background: var(--comet-cyan);
+            box-shadow: 0 0 8px var(--comet-cyan);
+            animation-duration: 25s;
+            width: 5px;
+            height: 5px;
+        }
+
+        @keyframes cosmicFloat {
             0% { 
-                transform: translateY(100vh) translateX(0) rotate(0deg); 
+                transform: translateY(100vh) translateX(0) rotate(0deg) scale(0); 
                 opacity: 0;
             }
-            10% { opacity: 0.4; }
-            90% { opacity: 0.4; }
+            5% { opacity: 0.6; transform: translateY(95vh) translateX(20px) rotate(18deg) scale(1); }
+            95% { opacity: 0.6; }
             100% { 
-                transform: translateY(-100px) translateX(200px) rotate(360deg); 
+                transform: translateY(-100px) translateX(300px) rotate(360deg) scale(0); 
                 opacity: 0;
             }
         }
 
-        /* Palace ornamental borders */
-        .ornamental-border {
+        /* Cosmic ornamental borders */
+        .cosmic-border {
             position: relative;
         }
 
-        .ornamental-border::before,
-        .ornamental-border::after {
+        .cosmic-border::before,
+        .cosmic-border::after {
             content: '';
             position: absolute;
             width: 100%;
-            height: 4px;
+            height: 3px;
             background: linear-gradient(90deg, 
                 transparent, 
-                var(--royal-gold), 
-                var(--royal-purple), 
-                var(--ornate-bronze), 
-                var(--royal-gold), 
+                var(--comet-cyan), 
+                var(--star-blue), 
+                var(--galaxy-violet), 
+                var(--star-gold),
+                var(--star-blue),
+                var(--comet-cyan), 
                 transparent);
+            animation: borderPulse 8s ease-in-out infinite;
         }
 
-        .ornamental-border::before {
-            top: -20px;
+        .cosmic-border::before {
+            top: -25px;
         }
 
-        .ornamental-border::after {
-            bottom: -20px;
+        .cosmic-border::after {
+            bottom: -25px;
+        }
+
+        @keyframes borderPulse {
+            0%, 100% { opacity: 0.4; }
+            50% { opacity: 0.8; box-shadow: 0 0 15px var(--glow-blue); }
         }
     </style>
 </head>
 <body>
-    <!-- Royal particles for majestic movement -->
-    <div class="royal-particle" style="left: 5%; animation-delay: 0s;"></div>
-    <div class="royal-particle" style="left: 25%; animation-delay: 8s;"></div>
-    <div class="royal-particle" style="left: 45%; animation-delay: 16s;"></div>
-    <div class="royal-particle" style="left: 65%; animation-delay: 12s;"></div>
-    <div class="royal-particle" style="left: 85%; animation-delay: 4s;"></div>
-    <div class="royal-particle" style="left: 15%; animation-delay: 20s;"></div>
+    <!-- Cosmic particles for stellar movement -->
+    <div class="cosmic-particle" style="left: 5%; animation-delay: 0s;"></div>
+    <div class="cosmic-particle" style="left: 15%; animation-delay: 5s;"></div>
+    <div class="cosmic-particle" style="left: 25%; animation-delay: 10s;"></div>
+    <div class="cosmic-particle" style="left: 35%; animation-delay: 15s;"></div>
+    <div class="cosmic-particle" style="left: 45%; animation-delay: 20s;"></div>
+    <div class="cosmic-particle" style="left: 55%; animation-delay: 8s;"></div>
+    <div class="cosmic-particle" style="left: 65%; animation-delay: 18s;"></div>
+    <div class="cosmic-particle" style="left: 75%; animation-delay: 12s;"></div>
+    <div class="cosmic-particle" style="left: 85%; animation-delay: 6s;"></div>
+    <div class="cosmic-particle" style="left: 95%; animation-delay: 25s;"></div>
 
-    <!-- Royal header line -->
-    <div class="palace-header"></div>
+    <!-- Cosmic navigation bar -->
+    <div class="cosmic-header"></div>
 
-    <!-- Main Palace Container -->
-    <div class="palace-container">
-        <!-- Royal Profile Section -->
-        <div class="royal-presence ornamental-border">
-            <div class="royal-portrait">
+    <!-- Main Cosmic Observatory Container -->
+    <div class="cosmic-observatory">
+        <!-- Celestial Profile Section -->
+        <div class="celestial-presence cosmic-border">
+            <div class="stellar-portrait">
                 <img src="./profile_pic.jpg" width="270" border="1" name="photo" alt="Dylan's Photo">
             </div>
             
-            <h1 class="royal-name">
+            <h1 class="cosmic-name">
                 <span class="letter" style="--i: 0">D</span><span class="letter" style="--i: 1">y</span><span class="letter" style="--i: 2">l</span><span class="letter" style="--i: 3">a</span><span class="letter" style="--i: 4">n</span>
                 <span style="margin: 0 0.5em;"></span>
                 <span class="letter" style="--i: 5">S</span><span class="letter" style="--i: 6">a</span><span class="letter" style="--i: 7">n</span><span class="letter" style="--i: 8">d</span><span class="letter" style="--i: 9">f</span><span class="letter" style="--i: 10">e</span><span class="letter" style="--i: 11">l</span><span class="letter" style="--i: 12">d</span><span class="letter" style="--i: 13">e</span><span class="letter" style="--i: 14">r</span>
             </h1>
             
-            <div class="royal-title">
+            <div class="stellar-title">
                 <a href="https://www.ox.ac.uk/">University of Oxford</a> • 
                 <a href="https://www.ox.ac.uk/admissions/graduate/courses/dphil-engineering-science">DPhil in Engineering Science</a>
             </div>
 
-            <nav class="royal-nav">
-                <a href="mailto:dylan.sandfelder@eng.ox.ac.uk" class="royal-link">Contact</a>
-                <a href="#about" class="royal-link">About</a>
-                <a href="#experience" class="royal-link">Experience</a>
-                <a href="#publications" class="royal-link">Research</a>
+            <nav class="cosmic-nav">
+                <a href="mailto:dylan.sandfelder@eng.ox.ac.uk" class="cosmic-link">Contact</a>
+                <a href="#about" class="cosmic-link">About</a>
+                <a href="#experience" class="cosmic-link">Experience</a>
+                <a href="#publications" class="cosmic-link">Research</a>
             </nav>
         </div>
 
         <!-- About Section -->
-        <section id="about" class="palace-section" style="--delay: 1">
-            <h2 class="section-royal">About</h2>
-            <div class="royal-content">
+        <section id="about" class="cosmic-section" style="--delay: 1">
+            <h2 class="section-cosmic">About</h2>
+            <div class="cosmic-content">
                 <p>I am a PhD student at the <a href="https://www.ox.ac.uk/">University of Oxford</a> doing a <a href="https://www.ox.ac.uk/admissions/graduate/courses/dphil-engineering-science">DPhil in Engineering Science</a>. I was recently a resident applied ML engineer at <a href="https://kumo.ai/">Kumo</a>. In 2022, I graduated from the Oxford with an <a href="https://www.ox.ac.uk/admissions/graduate/courses/msc-advanced-computer-science">MSc in Advanced Computer Science</a> where my thesis for that program received a Distinction. Before that I got a BSc from <a href="https://www.mcgill.ca/">McGill University</a> doing Honours Computer Science and a Minor in Mathematics. I graduated from that program in 2020 with Distinction.</p>
                 
                 <p>My DPhil at Oxford is supervised by <a href="https://web.media.mit.edu/~xdong/">Prof. Xiaowen Dong</a> in the Department of Engineering Science and <a href="https://www.math.ucla.edu/~mihai/">Prof. Mihai Cucuringu</a> in the Department of Statistics.</p>
@@ -1024,10 +1414,10 @@
         </section>
 
         <!-- Experience Section -->
-        <section id="experience" class="palace-section" style="--delay: 2">
-            <h2 class="section-royal">Experience</h2>
-            <div class="royal-content">
-                <div class="experience-royal">
+        <section id="experience" class="cosmic-section" style="--delay: 2">
+            <h2 class="section-cosmic">Experience</h2>
+            <div class="cosmic-content">
+                <div class="experience-cosmic">
                     <h3>Startups</h3>
                     <div class="experience-item">2024 - Present: Amorphous AI (London, UK) - Co-Founder, CTO</div>
                     <div class="experience-item">2022 - 2023: Kumo (Mountain View, CA / Oxford, UK) - Resident Applied ML Engineer</div>
@@ -1054,58 +1444,58 @@
         </section>
 
         <!-- Publications Section -->
-        <section id="publications" class="palace-section" style="--delay: 3">
-            <h2 class="section-royal">Publications</h2>
-            <div class="royal-content">
-                <div class="publication-royal">
+        <section id="publications" class="cosmic-section" style="--delay: 3">
+            <h2 class="section-cosmic">Publications</h2>
+            <div class="cosmic-content">
+                <div class="publication-cosmic">
                     Sandfelder, Dylan and Cucuringu, Mihai and Dong, Xiaowen, "Data-Driven Graph Filters via Adaptive Spectral Shaping," GSP 2025 - Graph Signal Processing Workshop (GSP), 2025
                 </div>
-                <div class="publication-royal">
+                <div class="publication-cosmic">
                     Oliveira, Daniel and Sandfelder, Dylan and Fujita, André and Dong, Xiaowen and Cucuringu, Mihai, Tactical Asset Allocation with Macroeconomic Regime Detection (March 18, 2025). Available at SSRN: https://ssrn.com/abstract=5183762 or http://dx.doi.org/10.2139/ssrn.5183762
                 </div>
-                <div class="publication-royal">
+                <div class="publication-cosmic">
                     D. Sandfelder, P. Vijayan and W. L. Hamilton, "Ego-GNNs: Exploiting Ego Structures in Graph Neural Networks," ICASSP 2021 - 2021 IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP), 2021, pp. 8523-8527.
                 </div>
-                <div class="publication-royal">
+                <div class="publication-cosmic">
                     Liu, Renming, et al. "Towards a Taxonomy of Graph Learning Datasets." Presented at the Data-Centric AI Workshop at NeurIPS 2021, December 2021.
                 </div>
             </div>
         </section>
 
-        <!-- Royal Game of Life Section -->
-        <section class="palace-section" style="--delay: 4">
-            <div class="game-palace">
-                <h2 class="game-title-royal">
-                    Something fun... <em style="float: right;"><a href="https://en.wikipedia.org/wiki/Conway%27s_Game_of_Life">Conway's Game of Life</a></em>
+        <!-- Cosmic Game of Life Section -->
+        <section class="cosmic-section" style="--delay: 4">
+            <div class="game-observatory">
+                <h2 class="game-title-cosmic">
+                    Stellar Evolution... <em style="float: right;"><a href="https://en.wikipedia.org/wiki/Conway%27s_Game_of_Life">Conway's Game of Life</a></em>
                 </h2>
                 <canvas id="golCanvas">Go and look for a new browser.</canvas>
                 
                 <div id="stillplaying">
-                    <div class="score-royal">
-                        <span>Current Score:</span>
+                    <div class="score-cosmic">
+                        <span>Current Generation:</span>
                         <span class="score-number" id="score">0</span>
                     </div>
                 </div>
                 
                 <div id="doneplaying" style="display: none;">
-                    <div class="score-royal">
-                        <span>You got a score of:</span>
+                    <div class="score-cosmic">
+                        <span>Final Generation:</span>
                         <span class="score-number" id="scorefinal">0</span>
                     </div>
                     <div style="text-align: center;">
-                        <button id="reloadgame" class="reset-royal">Reset with a new random setup</button>
+                        <button id="reloadgame" class="reset-cosmic">Reset Galaxy Formation</button>
                     </div>
                 </div>
             </div>
         </section>
     </div>
 
-    <!-- Royal CV Link -->
-    <a href="./SandfelderDylanCV.pdf" class="cv-royal">Curriculum Vitae</a>
+    <!-- Cosmic CV Link -->
+    <a href="./SandfelderDylanCV.pdf" class="cv-cosmic">Curriculum Vitae</a>
 
-    <!-- Royal Palace Game of Life Script -->
+    <!-- Cosmic Observatory Game of Life Script -->
     <script>
-        console.log("Welcome to the Royal Palace, friend. Hope you're enjoying my majestic website! - DS");
+        console.log("Welcome to the Cosmic Observatory, friend. Hope you're enjoying this stellar journey through the ephemeris! - DS");
         
         const canvas = document.getElementById('golCanvas');
         const ctx = canvas.getContext('2d');
@@ -1158,8 +1548,8 @@
         }
 
         function initMatrix() {
-            // Royal palace background - marble white
-            ctx.fillStyle = '#f8f6f0';
+            // Cosmic deep space background
+            ctx.fillStyle = '#0a0a0f';
             ctx.fillRect(0, 0, WIDTH, HEIGHT);
             
             initMat = '';
@@ -1175,9 +1565,12 @@
                     myGol[xVal][yVal] = randVal;
                     initMat += String(randVal);
                     if (randVal === 1) {
-                        // Royal gold for new life
-                        ctx.fillStyle = '#d4af37';
+                        // Star gold for new stellar birth
+                        ctx.fillStyle = '#ffd700';
+                        ctx.shadowColor = '#ffd700';
+                        ctx.shadowBlur = 8;
                         draw(xVal + 1, yVal + 1);
+                        ctx.shadowBlur = 0;
                     }
                 }
             }
@@ -1189,8 +1582,8 @@
 
         function nextStep() {
             initTmp();
-            // Clear to marble white - representing the palace floor
-            ctx.fillStyle = '#f8f6f0';
+            // Clear to cosmic deep space
+            ctx.fillStyle = '#0a0a0f';
             ctx.fillRect(0, 0, WIDTH, HEIGHT);
             
             for (let xVal = 1; xVal <= x + 1; xVal++) {
@@ -1207,15 +1600,21 @@
                     if (myGol[xVal][yVal] === 1) {
                         if (neighbourSum === 2 || neighbourSum === 3) {
                             golTmp[xVal][yVal] = 1;
-                            // Stable cells - royal purple, representing established nobility
-                            ctx.fillStyle = '#663399';
+                            // Stable stars - blue giants, representing mature stellar objects
+                            ctx.fillStyle = '#87ceeb';
+                            ctx.shadowColor = '#87ceeb';
+                            ctx.shadowBlur = 6;
                             draw(xVal, yVal);
+                            ctx.shadowBlur = 0;
                         }
                     } else if (neighbourSum === 3) {
                         golTmp[xVal][yVal] = 1;
-                        // New cells - royal gold, representing new life in the palace
-                        ctx.fillStyle = '#d4af37';
+                        // New stars - bright gold, representing stellar birth in nebulae
+                        ctx.fillStyle = '#ffd700';
+                        ctx.shadowColor = '#ffd700';
+                        ctx.shadowBlur = 8;
                         draw(xVal, yVal);
+                        ctx.shadowBlur = 0;
                     }
                 }
             }
@@ -1230,10 +1629,10 @@
                     
                     getScores(curScore)
                         .then((value) => {
-                            console.log('Score submitted:', curScore);
+                            console.log('Stellar generation count submitted:', curScore);
                         })
                         .catch((err) => {
-                            console.log('Score submission failed:', err);
+                            console.log('Cosmic data transmission failed:', err);
                         });
                 }
             } else {
