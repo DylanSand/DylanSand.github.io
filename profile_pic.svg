@@ -1,0 +1,23 @@
+<svg width="270" height="270" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <linearGradient id="alertGrad" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" style="stop-color:#ff4444;stop-opacity:1" />
+      <stop offset="50%" style="stop-color:#ff8800;stop-opacity:1" />
+      <stop offset="100%" style="stop-color:#ffcc00;stop-opacity:1" />
+    </linearGradient>
+  </defs>
+  
+  <!-- Background circle -->
+  <circle cx="135" cy="135" r="130" fill="url(#alertGrad)" stroke="#fff" stroke-width="4"/>
+  
+  <!-- Alert icon style person -->
+  <circle cx="135" cy="100" r="35" fill="#fff" opacity="0.9"/>
+  <path d="M 85 200 Q 85 160 135 160 Q 185 160 185 200 L 185 230 L 85 230 Z" fill="#fff" opacity="0.9"/>
+  
+  <!-- Alert badge -->
+  <circle cx="190" cy="80" r="25" fill="#ff0000" stroke="#fff" stroke-width="3"/>
+  <text x="190" y="88" text-anchor="middle" fill="#fff" font-family="Arial, sans-serif" font-size="20" font-weight="bold">!</text>
+  
+  <!-- Name text -->
+  <text x="135" y="255" text-anchor="middle" fill="#fff" font-family="Arial, sans-serif" font-size="14" font-weight="bold">DYLAN SANDFELDER</text>
+</svg>
