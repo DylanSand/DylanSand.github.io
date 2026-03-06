@@ -3,11 +3,11 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Dylan Sandfelder</title>
+    <title>Dylan Sandfelder - Royal Palace</title>
     
-    <!-- Absence Theme CSS -->
+    <!-- Palace Theme CSS -->
     <style>
-        @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&display=swap');
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Crimson+Text:ital,wght@0,400;0,600;1,400&display=swap');
         
         * {
             margin: 0;
@@ -16,447 +16,997 @@
         }
 
         :root {
-            --void-black: #000000;
-            --empty-white: #ffffff;
-            --ghost-gray: #f8f9fa;
-            --whisper-gray: #e9ecef;
-            --shadow-gray: #6c757d;
-            --faint-gray: #adb5bd;
-            --text-primary: #212529;
-            --text-secondary: #495057;
-            --text-muted: #868e96;
+            --royal-gold: #d4af37;
+            --deep-gold: #b8860b;
+            --royal-purple: #663399;
+            --deep-purple: #4a1a4a;
+            --royal-blue: #1e3a8a;
+            --deep-blue: #1e40af;
+            --palace-cream: #faf7f0;
+            --marble-white: #f8f6f0;
+            --ornate-bronze: #cd7f32;
+            --velvet-red: #8b0000;
+            --text-gold: #b8860b;
+            --text-dark: #2c1810;
+            --text-royal: #4a1a4a;
+            --shadow-gold: rgba(212, 175, 55, 0.3);
+            --shadow-purple: rgba(102, 51, 153, 0.2);
         }
 
         body {
-            font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-            background: var(--empty-white);
-            color: var(--text-primary);
-            line-height: 1.7;
-            font-weight: 300;
+            font-family: 'Crimson Text', 'Times New Roman', serif;
+            background: linear-gradient(135deg, var(--palace-cream) 0%, var(--marble-white) 100%);
+            color: var(--text-dark);
+            line-height: 1.8;
+            font-weight: 400;
             overflow-x: hidden;
+            position: relative;
         }
 
-        /* Absence Header - Minimal presence */
-        .void-header {
+        body::before {
+            content: '';
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: 
+                radial-gradient(circle at 20% 20%, var(--shadow-gold) 0%, transparent 50%),
+                radial-gradient(circle at 80% 80%, var(--shadow-purple) 0%, transparent 50%),
+                linear-gradient(45deg, transparent 0%, rgba(212, 175, 55, 0.05) 50%, transparent 100%),
+                repeating-linear-gradient(
+                    45deg,
+                    transparent,
+                    transparent 100px,
+                    rgba(212, 175, 55, 0.02) 100px,
+                    rgba(212, 175, 55, 0.02) 102px
+                );
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        /* Royal Header - Grand presence */
+        .palace-header {
             position: fixed;
             top: 0;
             width: 100%;
-            height: 1px;
-            background: linear-gradient(90deg, transparent 0%, var(--whisper-gray) 50%, transparent 100%);
+            height: 8px;
+            background: linear-gradient(90deg, 
+                var(--royal-gold) 0%, 
+                var(--deep-gold) 25%, 
+                var(--royal-purple) 50%, 
+                var(--deep-gold) 75%, 
+                var(--royal-gold) 100%);
             z-index: 1000;
-            animation: breathe 4s ease-in-out infinite;
+            box-shadow: 0 2px 10px var(--shadow-gold);
+            animation: royalShimmer 6s ease-in-out infinite;
         }
 
-        @keyframes breathe {
-            0%, 100% { opacity: 0.3; }
-            50% { opacity: 0.7; }
+        @keyframes royalShimmer {
+            0%, 100% { opacity: 0.8; }
+            50% { opacity: 1; box-shadow: 0 2px 20px var(--shadow-gold); }
         }
 
-        /* Main Container - Lots of negative space */
-        .void-container {
-            max-width: 1000px;
+        /* Main Palace Container */
+        .palace-container {
+            max-width: 1200px;
             margin: 0 auto;
-            padding: 120px 40px 40px;
+            padding: 40px 60px 60px;
             min-height: 100vh;
+            position: relative;
         }
 
-        /* Profile Section - Fading presence */
-        .presence {
+        .palace-container::before {
+            content: '';
+            position: absolute;
+            top: 20px;
+            left: 20px;
+            right: 20px;
+            bottom: 20px;
+            border: 3px solid var(--royal-gold);
+            border-radius: 20px;
+            box-shadow: 
+                inset 0 0 20px var(--shadow-gold),
+                0 0 30px var(--shadow-gold);
+            pointer-events: none;
+            z-index: -1;
+        }
+
+        /* Royal Profile Section */
+        .royal-presence {
             text-align: center;
-            margin-bottom: 120px;
-            animation: fadeInSlow 2s ease-out;
+            margin-bottom: 80px;
+            padding: 60px 0;
+            position: relative;
+            animation: grandEntrance 3s ease-out;
         }
 
-        @keyframes fadeInSlow {
-            0% { opacity: 0; transform: translateY(20px); }
-            100% { opacity: 1; transform: translateY(0); }
+        .royal-presence::before {
+            content: '♔';
+            position: absolute;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            font-size: 2rem;
+            color: var(--royal-gold);
+            animation: crownGlow 4s ease-in-out infinite;
         }
 
-        .absent-portrait {
+        .royal-presence::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 50%;
+            transform: translateX(-50%);
             width: 200px;
-            height: 200px;
+            height: 2px;
+            background: linear-gradient(90deg, transparent, var(--royal-gold), transparent);
+        }
+
+        @keyframes grandEntrance {
+            0% { opacity: 0; transform: translateY(50px) scale(0.9); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        @keyframes crownGlow {
+            0%, 100% { opacity: 0.6; text-shadow: 0 0 10px var(--royal-gold); }
+            50% { opacity: 1; text-shadow: 0 0 20px var(--royal-gold), 0 0 30px var(--deep-gold); }
+        }
+
+        .royal-portrait {
+            width: 250px;
+            height: 250px;
             border-radius: 50%;
-            margin: 0 auto 40px;
+            margin: 0 auto 50px;
             position: relative;
             overflow: hidden;
-            filter: grayscale(100%) contrast(0.8);
-            transition: all 0.8s ease;
+            border: 6px solid var(--royal-gold);
+            box-shadow: 
+                0 0 30px var(--shadow-gold),
+                inset 0 0 20px rgba(212, 175, 55, 0.1);
+            transition: all 1s ease;
+            animation: portraitGlow 8s ease-in-out infinite;
         }
 
-        .absent-portrait:hover {
-            filter: grayscale(0%) contrast(1);
+        .royal-portrait:hover {
+            transform: scale(1.05);
+            box-shadow: 
+                0 0 50px var(--shadow-gold),
+                0 0 80px var(--shadow-purple),
+                inset 0 0 30px rgba(212, 175, 55, 0.2);
         }
 
-        .absent-portrait img {
+        .royal-portrait img {
             width: 100%;
             height: 100%;
             object-fit: cover;
-            opacity: 0.85;
+            filter: sepia(20%) saturate(1.2) contrast(1.1);
+            transition: filter 0.8s ease;
         }
 
-        .absent-portrait::after {
+        .royal-portrait:hover img {
+            filter: sepia(30%) saturate(1.4) contrast(1.2) brightness(1.1);
+        }
+
+        .royal-portrait::before {
+            content: '';
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            right: -10px;
+            bottom: -10px;
+            border: 2px solid var(--ornate-bronze);
+            border-radius: 50%;
+            opacity: 0.6;
+        }
+
+        .royal-portrait::after {
             content: '';
             position: absolute;
             top: 0;
             left: 0;
             right: 0;
             bottom: 0;
-            background: linear-gradient(45deg, transparent 30%, rgba(255,255,255,0.1) 50%, transparent 70%);
-            animation: shimmer 3s ease-in-out infinite;
+            background: linear-gradient(45deg, 
+                transparent 30%, 
+                rgba(212, 175, 55, 0.2) 50%, 
+                transparent 70%);
+            animation: royalShimmer 4s ease-in-out infinite;
         }
 
-        @keyframes shimmer {
-            0%, 100% { transform: translateX(-100%); }
-            50% { transform: translateX(100%); }
+        @keyframes portraitGlow {
+            0%, 100% { border-color: var(--royal-gold); }
+            33% { border-color: var(--royal-purple); }
+            66% { border-color: var(--ornate-bronze); }
         }
 
-        .name-void {
-            font-size: 2.5rem;
-            font-weight: 300;
-            letter-spacing: 0.1em;
-            margin-bottom: 20px;
-            color: var(--text-primary);
-            animation: letterFade 0.1s ease-in-out infinite alternate;
+        @keyframes royalShimmer {
+            0%, 100% { transform: translateX(-100%) rotate(0deg); opacity: 0; }
+            50% { transform: translateX(100%) rotate(180deg); opacity: 0.3; }
         }
 
-        .name-void .letter {
-            display: inline-block;
-            animation-delay: calc(var(--i) * 0.1s);
-        }
-
-        @keyframes letterFade {
-            0% { opacity: 0.7; }
-            100% { opacity: 1; }
-        }
-
-        .title-whisper {
-            font-size: 1.1rem;
-            font-weight: 400;
-            color: var(--text-muted);
-            margin-bottom: 40px;
-            opacity: 0.6;
-            animation: fadeInOut 6s ease-in-out infinite;
-        }
-
-        @keyframes fadeInOut {
-            0%, 100% { opacity: 0.4; }
-            50% { opacity: 0.8; }
-        }
-
-        /* Navigation - Barely there */
-        .ghost-nav {
-            display: flex;
-            justify-content: center;
-            gap: 60px;
-            margin-bottom: 80px;
-        }
-
-        .ghost-link {
-            color: var(--text-muted);
-            text-decoration: none;
-            font-weight: 400;
-            font-size: 0.95rem;
-            padding: 10px 0;
+        .royal-name {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            font-weight: 700;
+            letter-spacing: 0.05em;
+            margin-bottom: 30px;
+            color: var(--text-dark);
+            text-shadow: 2px 2px 4px var(--shadow-gold);
             position: relative;
-            transition: all 0.4s ease;
-            opacity: 0.5;
+            animation: royalGlow 6s ease-in-out infinite;
         }
 
-        .ghost-link:hover {
-            color: var(--text-primary);
-            opacity: 1;
-        }
-
-        .ghost-link::after {
+        .royal-name::before {
             content: '';
             position: absolute;
-            bottom: 0;
-            left: 0;
-            width: 0;
-            height: 1px;
-            background: var(--text-primary);
-            transition: width 0.4s ease;
+            top: -10px;
+            left: -20px;
+            right: -20px;
+            bottom: -10px;
+            background: linear-gradient(45deg, 
+                transparent, 
+                var(--shadow-gold), 
+                transparent, 
+                var(--shadow-purple), 
+                transparent);
+            z-index: -1;
+            border-radius: 10px;
+            opacity: 0.3;
+            animation: backgroundShift 8s ease-in-out infinite;
         }
 
-        .ghost-link:hover::after {
-            width: 100%;
-        }
-
-        /* Content Sections - Sparse layout */
-        .void-section {
-            margin-bottom: 100px;
+        .royal-name .letter {
+            display: inline-block;
+            animation: letterRise 0.6s ease-out forwards;
+            animation-delay: calc(var(--i) * 0.1s);
+            transform: translateY(20px);
             opacity: 0;
-            animation: appearSlow 1s ease-out forwards;
-            animation-delay: calc(var(--delay) * 0.3s);
         }
 
-        @keyframes appearSlow {
-            0% { opacity: 0; transform: translateY(30px); }
-            100% { opacity: 1; transform: translateY(0); }
+        @keyframes letterRise {
+            0% { transform: translateY(20px); opacity: 0; }
+            100% { transform: translateY(0); opacity: 1; }
         }
 
-        .section-void {
+        @keyframes royalGlow {
+            0%, 100% { 
+                color: var(--text-dark);
+                text-shadow: 2px 2px 4px var(--shadow-gold);
+            }
+            50% { 
+                color: var(--text-royal);
+                text-shadow: 2px 2px 8px var(--shadow-gold), 0 0 15px var(--royal-gold);
+            }
+        }
+
+        @keyframes backgroundShift {
+            0%, 100% { opacity: 0.2; }
+            50% { opacity: 0.4; }
+        }
+
+        .royal-title {
+            font-family: 'Playfair Display', serif;
             font-size: 1.4rem;
             font-weight: 500;
-            color: var(--text-secondary);
-            margin-bottom: 40px;
-            text-align: center;
+            color: var(--text-royal);
+            margin-bottom: 50px;
+            font-style: italic;
             position: relative;
         }
 
-        .section-void::before,
-        .section-void::after {
+        .royal-title::before,
+        .royal-title::after {
+            content: '❦';
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            color: var(--royal-gold);
+            font-size: 1.2rem;
+            animation: ornamentGlow 4s ease-in-out infinite;
+        }
+
+        .royal-title::before {
+            left: -40px;
+        }
+
+        .royal-title::after {
+            right: -40px;
+        }
+
+        @keyframes ornamentGlow {
+            0%, 100% { opacity: 0.6; }
+            50% { opacity: 1; text-shadow: 0 0 10px var(--royal-gold); }
+        }
+
+        /* Royal Navigation */
+        .royal-nav {
+            display: flex;
+            justify-content: center;
+            gap: 80px;
+            margin-bottom: 60px;
+            position: relative;
+        }
+
+        .royal-nav::before {
             content: '';
             position: absolute;
             top: 50%;
-            width: 60px;
+            left: 0;
+            right: 0;
             height: 1px;
-            background: var(--whisper-gray);
+            background: linear-gradient(90deg, 
+                transparent, 
+                var(--royal-gold), 
+                var(--royal-purple), 
+                var(--royal-gold), 
+                transparent);
+            z-index: -1;
         }
 
-        .section-void::before {
-            left: -80px;
-        }
-
-        .section-void::after {
-            right: -80px;
-        }
-
-        .content-ghost {
-            max-width: 700px;
-            margin: 0 auto;
-            font-size: 1rem;
-            line-height: 1.8;
-            color: var(--text-secondary);
-            text-align: left;
-        }
-
-        .content-ghost p {
-            margin-bottom: 24px;
-            opacity: 0.8;
-        }
-
-        .content-ghost a {
-            color: var(--text-primary);
+        .royal-link {
+            color: var(--text-royal);
             text-decoration: none;
-            border-bottom: 1px solid transparent;
-            transition: all 0.3s ease;
+            font-weight: 600;
+            font-size: 1.1rem;
+            padding: 15px 25px;
+            position: relative;
+            transition: all 0.6s ease;
+            border: 2px solid transparent;
+            border-radius: 25px;
+            background: rgba(212, 175, 55, 0.1);
+            backdrop-filter: blur(5px);
         }
 
-        .content-ghost a:hover {
-            border-bottom-color: var(--text-primary);
+        .royal-link:hover {
+            color: var(--palace-cream);
+            background: linear-gradient(45deg, var(--royal-purple), var(--royal-gold));
+            border-color: var(--royal-gold);
+            box-shadow: 0 5px 20px var(--shadow-purple);
+            transform: translateY(-3px);
         }
 
-        /* Experience Lists - Minimal presence */
-        .experience-void {
-            list-style: none;
-            padding: 0;
-            max-width: 600px;
-            margin: 0 auto;
+        .royal-link::before {
+            content: '';
+            position: absolute;
+            top: -2px;
+            left: -2px;
+            right: -2px;
+            bottom: -2px;
+            background: linear-gradient(45deg, var(--royal-gold), var(--royal-purple), var(--royal-gold));
+            border-radius: 25px;
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.6s ease;
         }
 
-        .experience-ghost {
-            padding: 20px 0;
-            border-bottom: 1px solid var(--whisper-gray);
-            opacity: 0.7;
-            transition: opacity 0.3s ease;
-        }
-
-        .experience-ghost:hover {
+        .royal-link:hover::before {
             opacity: 1;
         }
 
-        .experience-ghost:last-child {
-            border-bottom: none;
-        }
-
-        /* Publications - Fading text */
-        .publication-void {
-            font-style: italic;
-            color: var(--text-muted);
-            margin-bottom: 30px;
-            padding: 20px 0;
-            border-bottom: 1px solid var(--whisper-gray);
-            opacity: 0.6;
-            transition: opacity 0.3s ease;
-        }
-
-        .publication-void:hover {
-            opacity: 0.9;
-        }
-
-        /* Game of Life - Absence Theme */
-        .game-void {
-            background: var(--ghost-gray);
-            border-radius: 2px;
+        /* Royal Content Sections */
+        .palace-section {
+            margin-bottom: 120px;
+            opacity: 0;
+            animation: royalReveal 1.5s ease-out forwards;
+            animation-delay: calc(var(--delay) * 0.4s);
+            position: relative;
             padding: 40px;
-            margin: 80px 0;
+            background: rgba(248, 246, 240, 0.6);
+            border-radius: 20px;
+            border: 2px solid var(--royal-gold);
+            box-shadow: 
+                0 10px 30px rgba(212, 175, 55, 0.1),
+                inset 0 1px 0 rgba(255, 255, 255, 0.8);
+        }
+
+        .palace-section::before {
+            content: '';
+            position: absolute;
+            top: -5px;
+            left: -5px;
+            right: -5px;
+            bottom: -5px;
+            background: linear-gradient(45deg, 
+                var(--royal-gold), 
+                var(--royal-purple), 
+                var(--ornate-bronze), 
+                var(--royal-gold));
+            border-radius: 25px;
+            z-index: -1;
+            opacity: 0.3;
+        }
+
+        @keyframes royalReveal {
+            0% { opacity: 0; transform: translateY(50px) scale(0.95); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+
+        .section-royal {
+            font-family: 'Playfair Display', serif;
+            font-size: 2.2rem;
+            font-weight: 700;
+            color: var(--text-royal);
+            margin-bottom: 50px;
             text-align: center;
-            border: 1px solid var(--whisper-gray);
+            position: relative;
+            text-shadow: 1px 1px 2px var(--shadow-gold);
         }
 
-        .game-title-void {
-            font-size: 1.2rem;
-            font-weight: 400;
-            color: var(--text-secondary);
-            margin-bottom: 30px;
+        .section-royal::before,
+        .section-royal::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            width: 100px;
+            height: 3px;
+            background: linear-gradient(90deg, 
+                transparent, 
+                var(--royal-gold), 
+                var(--royal-purple), 
+                var(--royal-gold), 
+                transparent);
+            border-radius: 2px;
         }
 
-        .game-title-void a {
-            color: var(--text-muted);
+        .section-royal::before {
+            left: -130px;
+        }
+
+        .section-royal::after {
+            right: -130px;
+        }
+
+        .section-royal::after {
+            content: '♔';
+            width: auto;
+            height: auto;
+            right: -50px;
+            top: 50%;
+            transform: translateY(-50%);
+            background: none;
+            color: var(--royal-gold);
+            font-size: 1.5rem;
+            animation: crownSpin 10s linear infinite;
+        }
+
+        @keyframes crownSpin {
+            0% { transform: translateY(-50%) rotate(0deg); }
+            100% { transform: translateY(-50%) rotate(360deg); }
+        }
+
+        /* Palace columns decoration */
+        .palace-section::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            left: 10px;
+            width: 8px;
+            background: linear-gradient(180deg, 
+                var(--royal-gold) 0%, 
+                var(--ornate-bronze) 50%, 
+                var(--royal-gold) 100%);
+            border-radius: 4px;
+            opacity: 0.6;
+        }
+
+        .royal-content {
+            max-width: 900px;
+            margin: 0 auto;
+            font-size: 1.1rem;
+            line-height: 1.9;
+            color: var(--text-dark);
+            text-align: justify;
+            position: relative;
+        }
+
+        .royal-content::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -20px;
+            width: 4px;
+            height: 100%;
+            background: linear-gradient(180deg, 
+                var(--royal-gold), 
+                var(--royal-purple), 
+                var(--ornate-bronze));
+            border-radius: 2px;
+        }
+
+        .royal-content p {
+            margin-bottom: 28px;
+            text-indent: 2em;
+            position: relative;
+        }
+
+        .royal-content p:first-of-type::first-letter {
+            font-family: 'Playfair Display', serif;
+            font-size: 4rem;
+            font-weight: 700;
+            float: left;
+            line-height: 3rem;
+            margin: 0.2rem 0.5rem 0 0;
+            color: var(--royal-gold);
+            text-shadow: 2px 2px 4px var(--shadow-gold);
+            border: 2px solid var(--royal-gold);
+            padding: 0.5rem;
+            border-radius: 8px;
+            background: linear-gradient(45deg, 
+                rgba(212, 175, 55, 0.1), 
+                rgba(102, 51, 153, 0.1));
+        }
+
+        .royal-content a {
+            color: var(--royal-purple);
             text-decoration: none;
+            border-bottom: 2px solid transparent;
+            transition: all 0.4s ease;
+            font-weight: 600;
+            position: relative;
         }
 
-        .game-title-void a:hover {
-            color: var(--text-primary);
+        .royal-content a:hover {
+            color: var(--royal-gold);
+            border-bottom-color: var(--royal-gold);
+            text-shadow: 0 0 5px var(--shadow-gold);
+        }
+
+        .royal-content a::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -2px;
+            right: -2px;
+            bottom: 0;
+            background: linear-gradient(45deg, 
+                rgba(212, 175, 55, 0.1), 
+                rgba(102, 51, 153, 0.1));
+            border-radius: 3px;
+            z-index: -1;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .royal-content a:hover::before {
+            opacity: 1;
+        }
+
+        /* Royal Experience Lists */
+        .experience-royal {
+            list-style: none;
+            padding: 0;
+            max-width: 800px;
+            margin: 0 auto;
+        }
+
+        .experience-royal h3 {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.6rem;
+            color: var(--text-royal);
+            margin: 40px 0 25px 0;
+            font-weight: 600;
+            position: relative;
+            text-align: center;
+        }
+
+        .experience-royal h3::before {
+            content: '◆';
+            position: absolute;
+            left: -30px;
+            color: var(--royal-gold);
+            animation: diamondSparkle 3s ease-in-out infinite;
+        }
+
+        .experience-royal h3::after {
+            content: '◆';
+            position: absolute;
+            right: -30px;
+            color: var(--royal-gold);
+            animation: diamondSparkle 3s ease-in-out infinite 1.5s;
+        }
+
+        @keyframes diamondSparkle {
+            0%, 100% { opacity: 0.6; transform: scale(1); }
+            50% { opacity: 1; transform: scale(1.2); text-shadow: 0 0 10px var(--royal-gold); }
+        }
+
+        .experience-item {
+            padding: 25px 30px;
+            margin: 15px 0;
+            border: 2px solid var(--royal-gold);
+            border-radius: 15px;
+            background: linear-gradient(135deg, 
+                rgba(248, 246, 240, 0.8), 
+                rgba(212, 175, 55, 0.05));
+            transition: all 0.5s ease;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .experience-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, 
+                transparent, 
+                rgba(212, 175, 55, 0.2), 
+                transparent);
+            transition: left 0.6s ease;
+        }
+
+        .experience-item:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 30px var(--shadow-gold);
+            border-color: var(--royal-purple);
+        }
+
+        .experience-item:hover::before {
+            left: 100%;
+        }
+
+        /* Royal Publications */
+        .publication-royal {
+            font-style: italic;
+            color: var(--text-dark);
+            margin-bottom: 35px;
+            padding: 30px;
+            border: 2px solid var(--ornate-bronze);
+            border-radius: 12px;
+            background: linear-gradient(135deg, 
+                rgba(205, 127, 50, 0.05), 
+                rgba(248, 246, 240, 0.8));
+            transition: all 0.5s ease;
+            position: relative;
+        }
+
+        .publication-royal::before {
+            content: '📜';
+            position: absolute;
+            top: 15px;
+            right: 20px;
+            font-size: 1.5rem;
+            opacity: 0.6;
+        }
+
+        .publication-royal:hover {
+            transform: translateX(10px);
+            box-shadow: 0 8px 25px rgba(205, 127, 50, 0.2);
+            border-color: var(--royal-gold);
+        }
+
+        /* Royal Game of Life */
+        .game-palace {
+            background: linear-gradient(135deg, 
+                rgba(212, 175, 55, 0.1), 
+                rgba(102, 51, 153, 0.05));
+            border-radius: 20px;
+            padding: 50px;
+            margin: 100px 0;
+            text-align: center;
+            border: 3px solid var(--royal-gold);
+            box-shadow: 
+                0 15px 40px var(--shadow-gold),
+                inset 0 1px 0 rgba(255, 255, 255, 0.8);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .game-palace::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle, 
+                rgba(212, 175, 55, 0.1) 0%, 
+                transparent 70%);
+            animation: palaceGlow 8s ease-in-out infinite;
+        }
+
+        @keyframes palaceGlow {
+            0%, 100% { transform: rotate(0deg); }
+            50% { transform: rotate(180deg); }
+        }
+
+        .game-title-royal {
+            font-family: 'Playfair Display', serif;
+            font-size: 1.8rem;
+            font-weight: 600;
+            color: var(--text-royal);
+            margin-bottom: 40px;
+            position: relative;
+            z-index: 2;
+        }
+
+        .game-title-royal a {
+            color: var(--royal-purple);
+            text-decoration: none;
+            transition: all 0.4s ease;
+        }
+
+        .game-title-royal a:hover {
+            color: var(--royal-gold);
+            text-shadow: 0 0 10px var(--shadow-gold);
         }
 
         #golCanvas {
             width: 100%;
-            height: 300px;
-            border: 1px solid var(--whisper-gray);
-            background: var(--empty-white);
-            border-radius: 2px;
+            height: 350px;
+            border: 4px solid var(--ornate-bronze);
+            background: var(--marble-white);
+            border-radius: 15px;
+            box-shadow: 
+                inset 0 0 20px rgba(205, 127, 50, 0.1),
+                0 5px 15px rgba(0, 0, 0, 0.1);
+            position: relative;
+            z-index: 2;
         }
 
-        .score-void {
+        .score-royal {
             display: flex;
             justify-content: center;
             align-items: center;
-            margin-top: 20px;
-            gap: 20px;
-            color: var(--text-muted);
-            font-size: 0.9rem;
+            margin-top: 30px;
+            gap: 30px;
+            color: var(--text-royal);
+            font-size: 1.1rem;
+            font-weight: 600;
+            position: relative;
+            z-index: 2;
         }
 
         .score-number {
-            color: var(--text-primary);
-            font-weight: 500;
+            color: var(--royal-gold);
+            font-weight: 700;
+            font-size: 1.3rem;
+            text-shadow: 0 0 5px var(--shadow-gold);
+            padding: 5px 15px;
+            border: 2px solid var(--royal-gold);
+            border-radius: 25px;
+            background: rgba(212, 175, 55, 0.1);
+            animation: scoreGlow 2s ease-in-out infinite;
         }
 
-        .reset-void {
-            background: none;
-            border: 1px solid var(--whisper-gray);
-            color: var(--text-muted);
-            padding: 8px 16px;
-            border-radius: 2px;
-            font-size: 0.85rem;
+        @keyframes scoreGlow {
+            0%, 100% { box-shadow: 0 0 5px var(--shadow-gold); }
+            50% { box-shadow: 0 0 15px var(--shadow-gold), 0 0 25px var(--royal-gold); }
+        }
+
+        .reset-royal {
+            background: linear-gradient(45deg, var(--royal-purple), var(--royal-gold));
+            border: 2px solid var(--royal-gold);
+            color: var(--palace-cream);
+            padding: 12px 30px;
+            border-radius: 25px;
+            font-size: 1rem;
+            font-weight: 600;
             cursor: pointer;
-            transition: all 0.3s ease;
-            margin-top: 15px;
+            transition: all 0.5s ease;
+            margin-top: 25px;
+            position: relative;
+            z-index: 2;
+            text-transform: uppercase;
+            letter-spacing: 1px;
         }
 
-        .reset-void:hover {
-            background: var(--ghost-gray);
-            color: var(--text-primary);
+        .reset-royal:hover {
+            background: linear-gradient(45deg, var(--royal-gold), var(--royal-purple));
+            transform: translateY(-3px);
+            box-shadow: 0 8px 25px var(--shadow-purple);
         }
 
-        /* CV Link - Subtle presence */
-        .cv-void {
+        /* Royal CV Link */
+        .cv-royal {
             position: fixed;
-            bottom: 40px;
-            right: 40px;
-            color: var(--text-muted);
+            bottom: 50px;
+            right: 50px;
+            color: var(--palace-cream);
             text-decoration: none;
-            font-size: 0.85rem;
-            opacity: 0.4;
-            transition: opacity 0.3s ease;
+            font-size: 1rem;
+            font-weight: 600;
+            padding: 15px 25px;
+            background: linear-gradient(45deg, var(--royal-purple), var(--royal-gold));
+            border: 2px solid var(--royal-gold);
+            border-radius: 30px;
+            transition: all 0.5s ease;
+            box-shadow: 0 5px 15px var(--shadow-purple);
+            z-index: 1000;
+            text-transform: uppercase;
+            letter-spacing: 1px;
         }
 
-        .cv-void:hover {
-            opacity: 1;
+        .cv-royal:hover {
+            transform: translateY(-5px) scale(1.05);
+            box-shadow: 0 10px 30px var(--shadow-gold);
+            background: linear-gradient(45deg, var(--royal-gold), var(--royal-purple));
         }
 
-        /* Responsive Design */
+        .cv-royal::before {
+            content: '👑';
+            margin-right: 8px;
+            animation: crownBounce 2s ease-in-out infinite;
+        }
+
+        @keyframes crownBounce {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-2px); }
+        }
+
+        /* Responsive Palace Design */
         @media (max-width: 768px) {
-            .void-container {
-                padding: 100px 20px 20px;
+            .palace-container {
+                padding: 30px 20px 40px;
             }
             
-            .ghost-nav {
+            .royal-nav {
                 flex-direction: column;
-                gap: 30px;
+                gap: 20px;
                 text-align: center;
             }
             
-            .section-void::before,
-            .section-void::after {
+            .royal-link {
+                padding: 12px 20px;
+                font-size: 1rem;
+            }
+            
+            .section-royal::before,
+            .section-royal::after {
                 display: none;
             }
             
-            .name-void {
-                font-size: 2rem;
+            .royal-name {
+                font-size: 2.5rem;
             }
             
-            .cv-void {
+            .royal-portrait {
+                width: 200px;
+                height: 200px;
+            }
+            
+            .palace-section {
+                padding: 25px;
+                margin-bottom: 80px;
+            }
+            
+            .game-palace {
+                padding: 30px 20px;
+            }
+            
+            .cv-royal {
                 position: relative;
                 bottom: auto;
                 right: auto;
                 text-align: center;
-                display: block;
+                display: inline-block;
                 margin-top: 60px;
+            }
+            
+            .royal-content::before {
+                display: none;
+            }
+            
+            .royal-content p:first-of-type::first-letter {
+                font-size: 3rem;
+                line-height: 2.5rem;
             }
         }
 
-        /* Subtle animations for the void */
-        .void-particle {
+        /* Royal floating elements */
+        .royal-particle {
             position: fixed;
-            width: 2px;
-            height: 2px;
-            background: var(--whisper-gray);
+            width: 8px;
+            height: 8px;
+            background: var(--royal-gold);
             border-radius: 50%;
             pointer-events: none;
-            animation: drift 20s linear infinite;
-            opacity: 0.3;
+            animation: royalFloat 25s linear infinite;
+            opacity: 0.5;
+            box-shadow: 0 0 15px var(--royal-gold);
         }
 
-        @keyframes drift {
-            0% { transform: translateY(100vh) translateX(0); }
-            100% { transform: translateY(-100px) translateX(100px); }
+        .royal-particle:nth-child(2n) {
+            background: var(--royal-purple);
+            box-shadow: 0 0 10px var(--royal-purple);
+            animation-duration: 30s;
+        }
+
+        .royal-particle:nth-child(3n) {
+            background: var(--ornate-bronze);
+            box-shadow: 0 0 10px var(--ornate-bronze);
+            animation-duration: 35s;
+        }
+
+        @keyframes royalFloat {
+            0% { 
+                transform: translateY(100vh) translateX(0) rotate(0deg); 
+                opacity: 0;
+            }
+            10% { opacity: 0.4; }
+            90% { opacity: 0.4; }
+            100% { 
+                transform: translateY(-100px) translateX(200px) rotate(360deg); 
+                opacity: 0;
+            }
+        }
+
+        /* Palace ornamental borders */
+        .ornamental-border {
+            position: relative;
+        }
+
+        .ornamental-border::before,
+        .ornamental-border::after {
+            content: '';
+            position: absolute;
+            width: 100%;
+            height: 4px;
+            background: linear-gradient(90deg, 
+                transparent, 
+                var(--royal-gold), 
+                var(--royal-purple), 
+                var(--ornate-bronze), 
+                var(--royal-gold), 
+                transparent);
+        }
+
+        .ornamental-border::before {
+            top: -20px;
+        }
+
+        .ornamental-border::after {
+            bottom: -20px;
         }
     </style>
 </head>
 <body>
-    <!-- Void particles for subtle movement -->
-    <div class="void-particle" style="left: 10%; animation-delay: 0s;"></div>
-    <div class="void-particle" style="left: 30%; animation-delay: 5s;"></div>
-    <div class="void-particle" style="left: 60%; animation-delay: 10s;"></div>
-    <div class="void-particle" style="left: 80%; animation-delay: 15s;"></div>
+    <!-- Royal particles for majestic movement -->
+    <div class="royal-particle" style="left: 5%; animation-delay: 0s;"></div>
+    <div class="royal-particle" style="left: 25%; animation-delay: 8s;"></div>
+    <div class="royal-particle" style="left: 45%; animation-delay: 16s;"></div>
+    <div class="royal-particle" style="left: 65%; animation-delay: 12s;"></div>
+    <div class="royal-particle" style="left: 85%; animation-delay: 4s;"></div>
+    <div class="royal-particle" style="left: 15%; animation-delay: 20s;"></div>
 
-    <!-- Minimal header line -->
-    <div class="void-header"></div>
+    <!-- Royal header line -->
+    <div class="palace-header"></div>
 
-    <!-- Main Container -->
-    <div class="void-container">
-        <!-- Profile Section -->
-        <div class="presence">
-            <div class="absent-portrait">
+    <!-- Main Palace Container -->
+    <div class="palace-container">
+        <!-- Royal Profile Section -->
+        <div class="royal-presence ornamental-border">
+            <div class="royal-portrait">
                 <img src="./profile_pic.jpg" width="270" border="1" name="photo" alt="Dylan's Photo">
             </div>
             
-            <h1 class="name-void">
+            <h1 class="royal-name">
                 <span class="letter" style="--i: 0">D</span><span class="letter" style="--i: 1">y</span><span class="letter" style="--i: 2">l</span><span class="letter" style="--i: 3">a</span><span class="letter" style="--i: 4">n</span>
                 <span style="margin: 0 0.5em;"></span>
                 <span class="letter" style="--i: 5">S</span><span class="letter" style="--i: 6">a</span><span class="letter" style="--i: 7">n</span><span class="letter" style="--i: 8">d</span><span class="letter" style="--i: 9">f</span><span class="letter" style="--i: 10">e</span><span class="letter" style="--i: 11">l</span><span class="letter" style="--i: 12">d</span><span class="letter" style="--i: 13">e</span><span class="letter" style="--i: 14">r</span>
             </h1>
             
-            <div class="title-whisper">
+            <div class="royal-title">
                 <a href="https://www.ox.ac.uk/">University of Oxford</a> • 
                 <a href="https://www.ox.ac.uk/admissions/graduate/courses/dphil-engineering-science">DPhil in Engineering Science</a>
             </div>
 
-            <nav class="ghost-nav">
-                <a href="mailto:dylan.sandfelder@eng.ox.ac.uk" class="ghost-link">Contact</a>
-                <a href="#about" class="ghost-link">About</a>
-                <a href="#experience" class="ghost-link">Experience</a>
-                <a href="#publications" class="ghost-link">Research</a>
+            <nav class="royal-nav">
+                <a href="mailto:dylan.sandfelder@eng.ox.ac.uk" class="royal-link">Contact</a>
+                <a href="#about" class="royal-link">About</a>
+                <a href="#experience" class="royal-link">Experience</a>
+                <a href="#publications" class="royal-link">Research</a>
             </nav>
         </div>
 
         <!-- About Section -->
-        <section id="about" class="void-section" style="--delay: 1">
-            <h2 class="section-void">About</h2>
-            <div class="content-ghost">
+        <section id="about" class="palace-section" style="--delay: 1">
+            <h2 class="section-royal">About</h2>
+            <div class="royal-content">
                 <p>I am a PhD student at the <a href="https://www.ox.ac.uk/">University of Oxford</a> doing a <a href="https://www.ox.ac.uk/admissions/graduate/courses/dphil-engineering-science">DPhil in Engineering Science</a>. I was recently a resident applied ML engineer at <a href="https://kumo.ai/">Kumo</a>. In 2022, I graduated from the Oxford with an <a href="https://www.ox.ac.uk/admissions/graduate/courses/msc-advanced-computer-science">MSc in Advanced Computer Science</a> where my thesis for that program received a Distinction. Before that I got a BSc from <a href="https://www.mcgill.ca/">McGill University</a> doing Honours Computer Science and a Minor in Mathematics. I graduated from that program in 2020 with Distinction.</p>
                 
                 <p>My DPhil at Oxford is supervised by <a href="https://web.media.mit.edu/~xdong/">Prof. Xiaowen Dong</a> in the Department of Engineering Science and <a href="https://www.math.ucla.edu/~mihai/">Prof. Mihai Cucuringu</a> in the Department of Statistics.</p>
@@ -474,105 +1024,99 @@
         </section>
 
         <!-- Experience Section -->
-        <section id="experience" class="void-section" style="--delay: 2">
-            <h2 class="section-void">Experience</h2>
-            <div class="content-ghost">
-                <h3 style="color: var(--text-secondary); margin-bottom: 20px; font-weight: 500;">Startups</h3>
-                <ul class="experience-void">
-                    <li class="experience-ghost">2024 - Present: Amorphous AI (London, UK) - Co-Founder, CTO</li>
-                    <li class="experience-ghost">2022 - 2023: Kumo (Mountain View, CA / Oxford, UK) - Resident Applied ML Engineer</li>
-                    <li class="experience-ghost">2018 - 2022: Piriko (Montreal, QC) - Co-Founder, CTO</li>
-                </ul>
+        <section id="experience" class="palace-section" style="--delay: 2">
+            <h2 class="section-royal">Experience</h2>
+            <div class="royal-content">
+                <div class="experience-royal">
+                    <h3>Startups</h3>
+                    <div class="experience-item">2024 - Present: Amorphous AI (London, UK) - Co-Founder, CTO</div>
+                    <div class="experience-item">2022 - 2023: Kumo (Mountain View, CA / Oxford, UK) - Resident Applied ML Engineer</div>
+                    <div class="experience-item">2018 - 2022: Piriko (Montreal, QC) - Co-Founder, CTO</div>
 
-                <h3 style="color: var(--text-secondary); margin: 40px 0 20px 0; font-weight: 500;">Internships</h3>
-                <ul class="experience-void">
-                    <li class="experience-ghost">2025: G-Research (Spring into Quant Finance) (Nice, France) - Quant Intern</li>
-                    <li class="experience-ghost">2024: Record Financial Group (London, UK) - Quantitative Analyst Intern</li>
-                    <li class="experience-ghost">2020 - 2021: Mila, i.e. Montreal Institute of Learning Algorithms (Montreal, QC) - Research Intern</li>
-                    <li class="experience-ghost">2018: Medtronic, Surgical Robotics Lab (Boston, MA) - Software Engineering Intern</li>
-                    <li class="experience-ghost">2017: Kouzhu Educational Technologies (Nanjing, China) - Lecturer, Educator</li>
-                </ul>
+                    <h3>Internships</h3>
+                    <div class="experience-item">2025: G-Research (Spring into Quant Finance) (Nice, France) - Quant Intern</div>
+                    <div class="experience-item">2024: Record Financial Group (London, UK) - Quantitative Analyst Intern</div>
+                    <div class="experience-item">2020 - 2021: Mila, i.e. Montreal Institute of Learning Algorithms (Montreal, QC) - Research Intern</div>
+                    <div class="experience-item">2018: Medtronic, Surgical Robotics Lab (Boston, MA) - Software Engineering Intern</div>
+                    <div class="experience-item">2017: Kouzhu Educational Technologies (Nanjing, China) - Lecturer, Educator</div>
 
-                <h3 style="color: var(--text-secondary); margin: 40px 0 20px 0; font-weight: 500;">Organizations</h3>
-                <ul class="experience-void">
-                    <li class="experience-ghost">2016 - 2017: McGill Robotics (Montreal, QC) - Section Leader, Mentor, 2017 International RoboSub Finalist</li>
-                </ul>
+                    <h3>Organizations</h3>
+                    <div class="experience-item">2016 - 2017: McGill Robotics (Montreal, QC) - Section Leader, Mentor, 2017 International RoboSub Finalist</div>
 
-                <h3 style="color: var(--text-secondary); margin: 40px 0 20px 0; font-weight: 500;">Distinctions</h3>
-                <ul class="experience-void">
-                    <li class="experience-ghost">Oxford-Man Institute of Quantitative Finance - Full DPhil Funding</li>
-                    <li class="experience-ghost">Oxford MSc Thesis - Distinction</li>
-                    <li class="experience-ghost">McGill BSc - Distinction</li>
-                    <li class="experience-ghost">McGill Science Undergraduate Research Award</li>
-                    <li class="experience-ghost">International RoboSub Competition Finalist</li>
-                </ul>
+                    <h3>Distinctions</h3>
+                    <div class="experience-item">Oxford-Man Institute of Quantitative Finance - Full DPhil Funding</div>
+                    <div class="experience-item">Oxford MSc Thesis - Distinction</div>
+                    <div class="experience-item">McGill BSc - Distinction</div>
+                    <div class="experience-item">McGill Science Undergraduate Research Award</div>
+                    <div class="experience-item">International RoboSub Competition Finalist</div>
+                </div>
             </div>
         </section>
 
         <!-- Publications Section -->
-        <section id="publications" class="void-section" style="--delay: 3">
-            <h2 class="section-void">Publications</h2>
-            <div class="content-ghost">
-                <div class="publication-void">
+        <section id="publications" class="palace-section" style="--delay: 3">
+            <h2 class="section-royal">Publications</h2>
+            <div class="royal-content">
+                <div class="publication-royal">
                     Sandfelder, Dylan and Cucuringu, Mihai and Dong, Xiaowen, "Data-Driven Graph Filters via Adaptive Spectral Shaping," GSP 2025 - Graph Signal Processing Workshop (GSP), 2025
                 </div>
-                <div class="publication-void">
+                <div class="publication-royal">
                     Oliveira, Daniel and Sandfelder, Dylan and Fujita, André and Dong, Xiaowen and Cucuringu, Mihai, Tactical Asset Allocation with Macroeconomic Regime Detection (March 18, 2025). Available at SSRN: https://ssrn.com/abstract=5183762 or http://dx.doi.org/10.2139/ssrn.5183762
                 </div>
-                <div class="publication-void">
+                <div class="publication-royal">
                     D. Sandfelder, P. Vijayan and W. L. Hamilton, "Ego-GNNs: Exploiting Ego Structures in Graph Neural Networks," ICASSP 2021 - 2021 IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP), 2021, pp. 8523-8527.
                 </div>
-                <div class="publication-void">
+                <div class="publication-royal">
                     Liu, Renming, et al. "Towards a Taxonomy of Graph Learning Datasets." Presented at the Data-Centric AI Workshop at NeurIPS 2021, December 2021.
                 </div>
             </div>
         </section>
 
-        <!-- Game of Life Section -->
-        <section class="void-section" style="--delay: 4">
-            <div class="game-void">
-                <h2 class="game-title-void">
+        <!-- Royal Game of Life Section -->
+        <section class="palace-section" style="--delay: 4">
+            <div class="game-palace">
+                <h2 class="game-title-royal">
                     Something fun... <em style="float: right;"><a href="https://en.wikipedia.org/wiki/Conway%27s_Game_of_Life">Conway's Game of Life</a></em>
                 </h2>
                 <canvas id="golCanvas">Go and look for a new browser.</canvas>
                 
                 <div id="stillplaying">
-                    <div class="score-void">
+                    <div class="score-royal">
                         <span>Current Score:</span>
                         <span class="score-number" id="score">0</span>
                     </div>
                 </div>
                 
                 <div id="doneplaying" style="display: none;">
-                    <div class="score-void">
+                    <div class="score-royal">
                         <span>You got a score of:</span>
                         <span class="score-number" id="scorefinal">0</span>
                     </div>
                     <div style="text-align: center;">
-                        <button id="reloadgame" class="reset-void">Reset with a new random setup</button>
+                        <button id="reloadgame" class="reset-royal">Reset with a new random setup</button>
                     </div>
                 </div>
             </div>
         </section>
     </div>
 
-    <!-- CV Link -->
-    <a href="./SandfelderDylanCV.pdf" class="cv-void">Curriculum Vitae</a>
+    <!-- Royal CV Link -->
+    <a href="./SandfelderDylanCV.pdf" class="cv-royal">Curriculum Vitae</a>
 
-    <!-- Absence-themed Game of Life Script -->
+    <!-- Royal Palace Game of Life Script -->
     <script>
-        console.log("Welcome to the console, friend. Hope you're enjoying my website! - DS");
+        console.log("Welcome to the Royal Palace, friend. Hope you're enjoying my majestic website! - DS");
         
         const canvas = document.getElementById('golCanvas');
         const ctx = canvas.getContext('2d');
         
         // Set canvas size
         canvas.width = canvas.offsetWidth;
-        canvas.height = 300;
+        canvas.height = 350;
         
         const WIDTH = canvas.width;
         const HEIGHT = canvas.height;
-        const LEN = 4;
+        const LEN = 5;
         const x = Math.floor(WIDTH / LEN);
         const y = Math.floor(HEIGHT / LEN);
         
@@ -614,8 +1158,8 @@
         }
 
         function initMatrix() {
-            // Absence-themed background - pure white
-            ctx.fillStyle = '#ffffff';
+            // Royal palace background - marble white
+            ctx.fillStyle = '#f8f6f0';
             ctx.fillRect(0, 0, WIDTH, HEIGHT);
             
             initMat = '';
@@ -631,8 +1175,8 @@
                     myGol[xVal][yVal] = randVal;
                     initMat += String(randVal);
                     if (randVal === 1) {
-                        // Subtle gray for presence
-                        ctx.fillStyle = '#e9ecef';
+                        // Royal gold for new life
+                        ctx.fillStyle = '#d4af37';
                         draw(xVal + 1, yVal + 1);
                     }
                 }
@@ -645,8 +1189,8 @@
 
         function nextStep() {
             initTmp();
-            // Clear to white - representing the void
-            ctx.fillStyle = '#ffffff';
+            // Clear to marble white - representing the palace floor
+            ctx.fillStyle = '#f8f6f0';
             ctx.fillRect(0, 0, WIDTH, HEIGHT);
             
             for (let xVal = 1; xVal <= x + 1; xVal++) {
@@ -663,14 +1207,14 @@
                     if (myGol[xVal][yVal] === 1) {
                         if (neighbourSum === 2 || neighbourSum === 3) {
                             golTmp[xVal][yVal] = 1;
-                            // Stable cells - slightly darker, representing persistence in absence
-                            ctx.fillStyle = '#adb5bd';
+                            // Stable cells - royal purple, representing established nobility
+                            ctx.fillStyle = '#663399';
                             draw(xVal, yVal);
                         }
                     } else if (neighbourSum === 3) {
                         golTmp[xVal][yVal] = 1;
-                        // New cells - light gray, barely there
-                        ctx.fillStyle = '#e9ecef';
+                        // New cells - royal gold, representing new life in the palace
+                        ctx.fillStyle = '#d4af37';
                         draw(xVal, yVal);
                     }
                 }
@@ -725,6 +1269,7 @@
         // Handle canvas resize
         window.addEventListener('resize', function() {
             canvas.width = canvas.offsetWidth;
+            canvas.height = 350;
             initMatrix();
         });
     </script>
