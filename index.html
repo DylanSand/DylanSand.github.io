@@ -1,273 +1,666 @@
 <!DOCTYPE html>
-<html lang="en-us"><head><meta http-equiv="Content-Type" content="text/html; charset=UTF-8">
-    <link href="http://gmpg.org/xfn/11" rel="profile">
-        <meta http-equiv="X-UA-Compatible" content="IE=edge">
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🚨 Dylan Sandfelder - ALERT SYSTEM 🚨</title>
+    
+    <!-- Alert Theme CSS -->
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
 
+        body {
+            font-family: 'Arial Black', 'Helvetica', sans-serif;
+            background: linear-gradient(135deg, #1a1a1a 0%, #2d2d2d 100%);
+            color: #ffffff;
+            line-height: 1.6;
+            overflow-x: hidden;
+        }
 
-            <!-- Enable responsiveness on mobile devices-->
-            <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1">
+        /* Alert Header */
+        .alert-header {
+            background: linear-gradient(90deg, #ff4444, #ff8800, #ffcc00, #ff8800, #ff4444);
+            background-size: 400% 400%;
+            animation: alertPulse 2s ease-in-out infinite;
+            padding: 10px 0;
+            text-align: center;
+            position: fixed;
+            top: 0;
+            width: 100%;
+            z-index: 1000;
+            box-shadow: 0 4px 20px rgba(255, 68, 68, 0.5);
+        }
 
-                <title>
+        @keyframes alertPulse {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+        }
 
-                    Dylan Sandfelder
+        .alert-header h1 {
+            font-size: 1.5rem;
+            font-weight: 900;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+            animation: textFlash 1.5s ease-in-out infinite alternate;
+        }
 
-                </title>
+        @keyframes textFlash {
+            0% { opacity: 0.8; }
+            100% { opacity: 1; }
+        }
 
-                <!-- CSS -->
-                <link rel="stylesheet" href="./index_files/poole.css">
-                    <link rel="stylesheet" href="./index_files/syntax.css">
-                        <link rel="stylesheet" href="./index_files/hyde.css">
-                            <link rel="stylesheet" href="./index_files/font-awesome.min.css">
+        /* Main Container */
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 80px 20px 20px;
+            display: grid;
+            grid-template-columns: 300px 1fr;
+            gap: 30px;
+        }
+
+        /* Alert Sidebar */
+        .alert-sidebar {
+            background: linear-gradient(180deg, #ff4444 0%, #cc3333 100%);
+            border-radius: 15px;
+            padding: 20px;
+            position: sticky;
+            top: 100px;
+            height: fit-content;
+            box-shadow: 0 10px 30px rgba(255, 68, 68, 0.3);
+            border: 3px solid #ffcc00;
+            animation: sidebarGlow 3s ease-in-out infinite alternate;
+        }
+
+        @keyframes sidebarGlow {
+            0% { box-shadow: 0 10px 30px rgba(255, 68, 68, 0.3); }
+            100% { box-shadow: 0 10px 30px rgba(255, 204, 0, 0.5); }
+        }
+
+        .profile-section {
+            text-align: center;
+            margin-bottom: 20px;
+        }
+
+        .profile-pic {
+            width: 150px;
+            height: 150px;
+            border-radius: 50%;
+            border: 4px solid #ffcc00;
+            margin-bottom: 15px;
+            animation: profilePulse 2s ease-in-out infinite;
+        }
+
+        @keyframes profilePulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.05); }
+        }
+
+        .alert-name {
+            font-size: 1.4rem;
+            font-weight: 900;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.8);
+        }
+
+        .alert-badge {
+            background: #ffcc00;
+            color: #000;
+            padding: 5px 15px;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            font-weight: bold;
+            display: inline-block;
+            margin: 5px;
+            animation: badgeBlink 1s ease-in-out infinite alternate;
+        }
+
+        @keyframes badgeBlink {
+            0% { opacity: 0.8; }
+            100% { opacity: 1; }
+        }
+
+        .contact-section {
+            margin-top: 20px;
+        }
+
+        .contact-item {
+            background: rgba(0,0,0,0.3);
+            padding: 10px;
+            margin: 8px 0;
+            border-radius: 8px;
+            border-left: 4px solid #ffcc00;
+        }
+
+        .contact-item a {
+            color: #ffffff;
+            text-decoration: none;
+            font-weight: bold;
+        }
+
+        .contact-item a:hover {
+            color: #ffcc00;
+        }
+
+        .cv-button {
+            background: linear-gradient(45deg, #ffcc00, #ff8800);
+            color: #000;
+            padding: 12px 20px;
+            border: none;
+            border-radius: 25px;
+            font-weight: bold;
+            text-decoration: none;
+            display: inline-block;
+            margin-top: 15px;
+            transition: all 0.3s ease;
+            animation: buttonPulse 2s ease-in-out infinite;
+        }
+
+        @keyframes buttonPulse {
+            0%, 100% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+        }
+
+        .cv-button:hover {
+            transform: scale(1.15);
+            box-shadow: 0 5px 15px rgba(255, 204, 0, 0.5);
+        }
+
+        /* Main Content */
+        .main-content {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 15px;
+            padding: 30px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        .alert-section {
+            margin-bottom: 40px;
+            padding: 20px;
+            background: linear-gradient(135deg, rgba(255, 68, 68, 0.1), rgba(255, 136, 0, 0.1));
+            border-radius: 10px;
+            border-left: 5px solid #ff4444;
+        }
+
+        .section-title {
+            font-size: 1.8rem;
+            color: #ff4444;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .alert-icon {
+            font-size: 1.5rem;
+            animation: iconSpin 3s linear infinite;
+        }
+
+        @keyframes iconSpin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+
+        .bio-text {
+            font-size: 1.1rem;
+            margin-bottom: 15px;
+            line-height: 1.7;
+        }
+
+        .bio-text a {
+            color: #ffcc00;
+            text-decoration: none;
+            font-weight: bold;
+            transition: color 0.3s ease;
+        }
+
+        .bio-text a:hover {
+            color: #ff8800;
+            text-decoration: underline;
+        }
+
+        .experience-list {
+            list-style: none;
+            padding: 0;
+        }
+
+        .experience-item {
+            background: rgba(255, 68, 68, 0.1);
+            margin: 10px 0;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #ff8800;
+            transition: all 0.3s ease;
+        }
+
+        .experience-item:hover {
+            background: rgba(255, 68, 68, 0.2);
+            transform: translateX(5px);
+        }
+
+        .publication-item {
+            background: rgba(255, 204, 0, 0.1);
+            margin: 15px 0;
+            padding: 15px;
+            border-radius: 8px;
+            border-left: 4px solid #ffcc00;
+            font-style: italic;
+        }
+
+        /* Game of Life Alert Theme */
+        .game-section {
+            background: linear-gradient(135deg, rgba(255, 68, 68, 0.2), rgba(255, 136, 0, 0.2));
+            border-radius: 15px;
+            padding: 25px;
+            margin-top: 30px;
+            border: 2px solid #ff4444;
+        }
+
+        .game-title {
+            font-size: 1.6rem;
+            color: #ff4444;
+            margin-bottom: 15px;
+            text-align: center;
+        }
+
+        #golCanvas {
+            width: 100%;
+            height: 300px;
+            border: 3px solid #ffcc00;
+            border-radius: 10px;
+            background: #000;
+        }
+
+        .score-display {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-top: 15px;
+            padding: 10px;
+            background: rgba(0,0,0,0.5);
+            border-radius: 8px;
+        }
+
+        .score-label {
+            color: #ffcc00;
+            font-weight: bold;
+        }
+
+        .score-value {
+            color: #ff4444;
+            font-size: 1.2rem;
+            font-weight: bold;
+        }
+
+        .reset-button {
+            background: linear-gradient(45deg, #ff4444, #ff8800);
+            color: white;
+            padding: 8px 16px;
+            border: none;
+            border-radius: 20px;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s ease;
+        }
+
+        .reset-button:hover {
+            transform: scale(1.05);
+            box-shadow: 0 3px 10px rgba(255, 68, 68, 0.5);
+        }
+
+        /* Responsive Design */
+        @media (max-width: 768px) {
+            .container {
+                grid-template-columns: 1fr;
+                gap: 20px;
+                padding: 80px 15px 20px;
+            }
+            
+            .alert-sidebar {
+                position: relative;
+                top: 0;
+            }
+            
+            .alert-header h1 {
+                font-size: 1.2rem;
+            }
+        }
+
+        /* Emergency Animations */
+        .emergency-flash {
+            animation: emergencyFlash 0.5s ease-in-out infinite alternate;
+        }
+
+        @keyframes emergencyFlash {
+            0% { background-color: rgba(255, 68, 68, 0.3); }
+            100% { background-color: rgba(255, 136, 0, 0.3); }
+        }
+    </style>
 </head>
+<body>
+    <!-- Alert Header -->
+    <div class="alert-header">
+        <h1>🚨 DYLAN SANDFELDER - PERSONAL ALERT SYSTEM 🚨</h1>
+    </div>
 
-
-<body class="theme-base-08 sidebar-overlay">
-
-    <div class="sidebar" style="background-color: #002147; position: fixed; overflow-y: scroll; top: 0; bottom: 0;">
-        <div class="container">
-            <div class="sidebar-about">
-                <h1>
-                    <a style="font-size:50px">
-                        Dylan Sandfelder
-                    </a>
-                </h1>
-                <p class="lead"></p>
+    <!-- Main Container -->
+    <div class="container">
+        <!-- Alert Sidebar -->
+        <div class="alert-sidebar">
+            <div class="profile-section">
+                <img src="profile_pic.svg" alt="Dylan Sandfelder" class="profile-pic">
+                <div class="alert-name">DYLAN SANDFELDER</div>
+                <div class="alert-badge">PhD STUDENT</div>
+                <div class="alert-badge">OXFORD UNIVERSITY</div>
             </div>
-            <td>
-                <img src="./profile_pic.jpg" width="270" border="1" name="photo" alt="Dylan's Photo">
-                    </td>
 
-            <nav class="sidebar-nav">
-                <script type="text/javascript">
-		    </script>
-		    <a class="sidebar-nav-item" style="font-size: 18px" href="https://www.ox.ac.uk/admissions/graduate/courses/dphil-engineering-science">DPhil in Engineering Science</a>
-		    <a class="sidebar-nav-item" style="font-size: 18px" href="https://www.ox.ac.uk/">University of Oxford</a>
-		    <br>
-              <font color="#cfcfcf">Contact Info:</font>
-		    <a class="sidebar-nav-item" style="font-size: 18px" href="mailto:dylan.sandfelder@eng.ox.ac.uk">dylan.sandfelder@eng.ox.ac.uk</a>
-            </nav>
+            <div class="contact-section">
+                <div class="contact-item">
+                    <strong>🎓 PROGRAM:</strong><br>
+                    <a href="https://www.ox.ac.uk/admissions/graduate/courses/dphil-engineering-science">DPhil in Engineering Science</a>
+                </div>
+                <div class="contact-item">
+                    <strong>🏛️ INSTITUTION:</strong><br>
+                    <a href="https://www.ox.ac.uk/">University of Oxford</a>
+                </div>
+                <div class="contact-item">
+                    <strong>📧 CONTACT:</strong><br>
+                    <a href="mailto:dylan.sandfelder@eng.ox.ac.uk">dylan.sandfelder@eng.ox.ac.uk</a>
+                </div>
+                <a href="cv.html" class="cv-button">📄 VIEW CV</a>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <!-- Biography Alert Section -->
+            <div class="alert-section">
+                <h2 class="section-title">
+                    <span class="alert-icon">⚠️</span>
+                    ACADEMIC PROFILE ALERT
+                </h2>
+                <div class="bio-text">
+                    I am a PhD student at the <a href="https://www.ox.ac.uk/">University of Oxford</a> doing a <a href="https://www.ox.ac.uk/admissions/graduate/courses/dphil-engineering-science">DPhil in Engineering Science</a>. I was recently a resident applied ML engineer at <a href="https://kumo.ai/">Kumo</a>. In 2022, I graduated from the Oxford with an <a href="https://www.ox.ac.uk/admissions/graduate/courses/msc-advanced-computer-science">MSc in Advanced Computer Science</a> where my thesis for that program received a Distinction. Before that I got a BSc from <a href="https://www.mcgill.ca/">McGill University</a> doing Honours Computer Science and a Minor in Mathematics. I graduated from that program in 2020 with Distinction.
+                </div>
+                <div class="bio-text">
+                    My DPhil at Oxford is supervised by <a href="https://web.media.mit.edu/~xdong/">Prof. Xiaowen Dong</a> in the Department of Engineering Science and <a href="https://www.math.ucla.edu/~mihai/">Prof. Mihai Cucuringu</a> in the Department of Statistics.
+                </div>
+                <div class="bio-text">
+                    As a master's student at Oxford I worked with <a href="https://www.cs.ox.ac.uk/people/ismaililkan.ceylan/">Dr. Ismail Ilkan Ceylan</a> to complete my master's thesis. The thesis explored a novel method of tackling inductive learning tasks on knowledge graphs using graph neural networks and knowledge graph embedding models. The thesis received a Distinction.
+                </div>
+                <div class="bio-text">
+                    As an undergraduate student at McGill I did research at both McGill and <a href="https://mila.quebec/en/">Mila</a> in the field of graph neural networks with <a href="https://williamleif.github.io/">Prof. William Hamilton</a> after receiving a McGill Science Undergraduate Research Award. The work explores the use of ego-nets to improve the capabilities and power of GNNs. We submitted a paper (of which I am the first author) on this work that was accepted to a special session of <a href="https://www.2021.ieeeicassp.org/2021.ieeeicassp.org/index.html">IEEE-ICASSP 2021</a>. That paper can be viewed <a href="https://arxiv.org/abs/2107.10957">here</a>. The work I did as Mila was also followed by a workshop paper for the NeurIPS 2021 <a href="https://datacentricai.org/neurips21/">Data-Centric AI</a> workshop. The paper explores the taxonomy of graph datasets and can be viewed <a href="https://datacentricai.org/neurips21/papers/92_CameraReady_DCAI_NeurIPS_2021_GTaxonomy.pdf">here</a>. My profile with Mila can be found <a href="https://mila.quebec/en/person/dylan-sandfelder/">here</a>.
+                </div>
+                <div class="bio-text">
+                    I was also the CTO and co-founder of Piriko, a real-time event planning app that allows users to follow and engage with events happening live in the present. Our amazing 6 person team launched versions of the app on the iOS Store and the Google Play Store. We entered into a agreements with <a href="https://www.concordia.ca/">Concordia University</a> to work with them on establishing thriving student communities. The school published an article about the startup that can be viewed <a href="https://www.concordia.ca/cunews/offices/advancement/2021/07/21/aerospace-engineering-grad-aims-to-connect-students-through-piriko.html?c=/alumni-friends/news">here</a>.
+                </div>
+                <div class="bio-text">
+                    I am a co-founder and the CTO of <a href="https://amorphous.health">Amorphous AI</a>. Clinical data is unstructured. We are building solutions that automate healthcare data structuring and analysis. Doctors should focus on the patients, we take care of the rest. We believe that Europe is a great place to build, and we are lucky to have made a team of AI nerds who won't fall asleep until the benchmark is nailed.
+                </div>
+                <div class="bio-text">
+                    I have a lot of international professional experience after having been raised in Shanghai and Singapore in a bi-lingual home (English and French) before doing my undergraduate degree in Montreal.
+                </div>
+            </div>
+
+            <!-- Professional Experience Alert Section -->
+            <div class="alert-section">
+                <h2 class="section-title">
+                    <span class="alert-icon">🚀</span>
+                    PROFESSIONAL EXPERIENCE ALERT
+                </h2>
+                <h3 style="color: #ff8800; margin-bottom: 10px;">🏢 STARTUPS:</h3>
+                <ul class="experience-list">
+                    <li class="experience-item">2024 - Present: Amorphous AI (London, UK) - Co-Founder, CTO</li>
+                    <li class="experience-item">2022 - 2023: Kumo (Mountain View, CA / Oxford, UK) - Resident Applied ML Engineer</li>
+                    <li class="experience-item">2018 - 2022: Piriko (Montreal, QC) - Co-Founder, CTO</li>
+                </ul>
+
+                <h3 style="color: #ff8800; margin: 20px 0 10px 0;">💼 INTERNSHIPS:</h3>
+                <ul class="experience-list">
+                    <li class="experience-item">2025: G-Research (Spring into Quant Finance) (Nice, France) - Quant Intern</li>
+                    <li class="experience-item">2024: Record Financial Group (London, UK) - Quantitative Analyst Intern</li>
+                    <li class="experience-item">2020 - 2021: Mila, i.e. Montreal Institute of Learning Algorithms (Montreal, QC) - Research Intern</li>
+                    <li class="experience-item">2018: Medtronic, Surgical Robotics Lab (Boston, MA) - Software Engineering Intern</li>
+                    <li class="experience-item">2017: Kouzhu Educational Technologies (Nanjing, China) - Lecturer, Educator</li>
+                </ul>
+
+                <h3 style="color: #ff8800; margin: 20px 0 10px 0;">🤖 ORGANIZATIONS:</h3>
+                <ul class="experience-list">
+                    <li class="experience-item">2016 - 2017: McGill Robotics (Montreal, QC) - Section Leader, Mentor, 2017 International RoboSub Finalist</li>
+                </ul>
+            </div>
+
+            <!-- Distinctions Alert Section -->
+            <div class="alert-section">
+                <h2 class="section-title">
+                    <span class="alert-icon">🏆</span>
+                    ACHIEVEMENTS ALERT
+                </h2>
+                <ul class="experience-list">
+                    <li class="experience-item">Oxford-Man Institute of Quantitative Finance - Full DPhil Funding</li>
+                    <li class="experience-item">Oxford MSc Thesis - Distinction</li>
+                    <li class="experience-item">McGill BSc - Distinction</li>
+                    <li class="experience-item">McGill Science Undergraduate Research Award</li>
+                    <li class="experience-item">International RoboSub Competition Finalist</li>
+                </ul>
+            </div>
+
+            <!-- Publications Alert Section -->
+            <div class="alert-section">
+                <h2 class="section-title">
+                    <span class="alert-icon">📚</span>
+                    PUBLICATIONS ALERT
+                </h2>
+                <div class="publication-item">
+                    Sandfelder, Dylan and Cucuringu, Mihai and Dong, Xiaowen, "Data-Driven Graph Filters via Adaptive Spectral Shaping," GSP 2025 - Graph Signal Processing Workshop (GSP), 2025
+                </div>
+                <div class="publication-item">
+                    Oliveira, Daniel and Sandfelder, Dylan and Fujita, André and Dong, Xiaowen and Cucuringu, Mihai, Tactical Asset Allocation with Macroeconomic Regime Detection (March 18, 2025). Available at SSRN: https://ssrn.com/abstract=5183762 or http://dx.doi.org/10.2139/ssrn.5183762
+                </div>
+                <div class="publication-item">
+                    D. Sandfelder, P. Vijayan and W. L. Hamilton, "Ego-GNNs: Exploiting Ego Structures in Graph Neural Networks," ICASSP 2021 - 2021 IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP), 2021, pp. 8523-8527.
+                </div>
+                <div class="publication-item">
+                    Liu, Renming, et al. "Towards a Taxonomy of Graph Learning Datasets." Presented at the Data-Centric AI Workshop at NeurIPS 2021, December 2021.
+                </div>
+            </div>
+
+            <!-- Game of Life Alert Section -->
+            <div class="game-section">
+                <h2 class="game-title">
+                    🎮 EMERGENCY SIMULATION: <a href="https://en.wikipedia.org/wiki/Conway%27s_Game_of_Life" style="color: #ffcc00;">Conway's Game of Life</a>
+                </h2>
+                <canvas id="golCanvas">Your browser doesn't support canvas. Please upgrade to view the simulation.</canvas>
+                
+                <div id="stillplaying">
+                    <div class="score-display">
+                        <span class="score-label">🚨 CURRENT ALERT LEVEL:</span>
+                        <span class="score-value" id="score">0</span>
+                    </div>
+                </div>
+                
+                <div id="doneplaying" style="display: none;">
+                    <div class="score-display">
+                        <span class="score-label">⚠️ FINAL ALERT SCORE:</span>
+                        <span class="score-value" id="scorefinal">0</span>
+                    </div>
+                    <div style="text-align: center; margin-top: 15px;">
+                        <button id="reloadgame" class="reset-button">🔄 RESET EMERGENCY SIMULATION</button>
+                    </div>
+                </div>
+            </div>
         </div>
     </div>
 
-    <div class="content container">
+    <!-- Alert-themed Game of Life Script -->
+    <script>
+        console.log("🚨 ALERT SYSTEM ACTIVATED - Welcome to Dylan's Emergency Website! 🚨");
+        
+        const canvas = document.getElementById('golCanvas');
+        const ctx = canvas.getContext('2d');
+        
+        // Set canvas size
+        canvas.width = canvas.offsetWidth;
+        canvas.height = 300;
+        
+        const WIDTH = canvas.width;
+        const HEIGHT = canvas.height;
+        const LEN = 4;
+        const x = Math.floor(WIDTH / LEN);
+        const y = Math.floor(HEIGHT / LEN);
+        
+        let curScore = 0;
+        let seenArrays = {};
+        let myGol;
+        let golTmp;
+        let gotScores = false;
+        let initMat;
 
-        <p>Hello! I am a PhD student at the <a href="https://www.ox.ac.uk/">University of Oxford</a> doing a <a href="https://www.ox.ac.uk/admissions/graduate/courses/dphil-engineering-science">DPhil in Engineering Science</a>. I was recently a resident applied ML engineer at <a href="https://kumo.ai/">Kumo</a>. In 2022, I graduated from the Oxford with an <a href="https://www.ox.ac.uk/admissions/graduate/courses/msc-advanced-computer-science">MSc in Advanced Computer Science</a> where my thesis for that program received a Distinction. Before that I got a BSc from <a href="https://www.mcgill.ca/">McGill University</a> doing Honours Computer Science and a Minor in Mathematics. I graduated from that program in 2020 with Distinction. </p>
+        async function getScores(score) {
+            gotScores = true;
+            try {
+                let res = await fetch(`https://us-central1-websitegamescores.cloudfunctions.net/getscores?grid=${initMat}&score=${String(score)}`);
+                res = await res.json();
+                return res.result;
+            } catch (err) {
+                console.log('Score service unavailable:', err);
+                return 'max: 0, min: 0';
+            }
+        }
 
-        <p>My DPhil at Oxford is supervised by <a href="https://web.media.mit.edu/~xdong/">Prof. Xiaowen Dong</a> in the Department of Engineering Science and <a href="https://www.stats.ox.ac.uk/~cucuring/">Prof. Mihai Cucuringu</a> in the Department of Statistics. </p>
+        function seenArray(arr) {
+            const curHash = String(arr.flat());
+            if (curHash in seenArrays) {
+                return true;
+            }
+            seenArrays[curHash] = true;
+            return false;
+        }
 
-        <p>As a master's student at Oxford I worked with <a href="https://www.cs.ox.ac.uk/people/ismaililkan.ceylan/">Dr. Ismail Ilkan Ceylan</a> to complete my master's thesis. The thesis explored a novel method of tackling inductive learning tasks on knowledge graphs using graph neural networks and knowledge graph embedding models. The thesis received a Distinction. </p>
+        function initTmp() {
+            for (let xVal = 0; xVal <= x + 2; xVal++) {
+                golTmp[xVal] = [];
+                for (let yVal = 0; yVal <= y + 2; yVal++) {
+                    golTmp[xVal][yVal] = 0;
+                }
+            }
+        }
 
-        <p>As an undergraduate student at McGill I did research at both McGill and <a href="https://mila.quebec/en/">Mila</a> in the field of graph neural networks with <a href="https://williamleif.github.io/">Prof. William Hamilton</a> after receiving a McGill Science Undergraduate Research Award. The work explores the use of ego-nets to improve the capabilities and power of GNNs. We submitted a paper (of which I am the first author) on this work that was accepted to a special session of <a href="https://www.2021.ieeeicassp.org/2021.ieeeicassp.org/index.html">IEEE-ICASSP 2021</a>. That paper can be viewed <a href="https://arxiv.org/abs/2107.10957">here</a>. The work I did as Mila was also followed by a workshop paper for the NeurIPS 2021 <a href="https://datacentricai.org/neurips21/">Data-Centric AI</a> workshop. The paper explores the taxonomy of graph datasets and can be viewed <a href="https://datacentricai.org/neurips21/papers/92_CameraReady_DCAI_NeurIPS_2021_GTaxonomy.pdf">here</a>. My profile with Mila can be found <a href="https://mila.quebec/en/person/dylan-sandfelder/">here</a>. </p>
+        function initMatrix() {
+            // Alert-themed background
+            ctx.fillStyle = '#000000';
+            ctx.fillRect(0, 0, WIDTH, HEIGHT);
+            
+            initMat = '';
+            myGol = [];
+            golTmp = [];
+            
+            for (let xVal = 0; xVal <= x + 2; xVal++) {
+                myGol[xVal] = [];
+                golTmp[xVal] = [];
+                for (let yVal = 0; yVal <= y + 2; yVal++) {
+                    golTmp[xVal][yVal] = 0;
+                    const randVal = Math.floor((Math.random() * 2));
+                    myGol[xVal][yVal] = randVal;
+                    initMat += String(randVal);
+                    if (randVal === 1) {
+                        // Alert colors for live cells
+                        ctx.fillStyle = '#ff4444';
+                        draw(xVal + 1, yVal + 1);
+                    }
+                }
+            }
+        }
 
-        <p>I was also the CTO and co-founder of Piriko, a real-time event planning app that allows users to follow and engage with events happening live in the present. Our amazing 6 person team launched versions of the app on the iOS Store and the Google Play Store. We entered into a agreements with <a href="https://www.concordia.ca/">Concordia University</a> to work with them on establishing thriving student communities. The school published an article about the startup that can be viewed <a href="https://www.concordia.ca/cunews/offices/advancement/2021/07/21/aerospace-engineering-grad-aims-to-connect-students-through-piriko.html?c=/alumni-friends/news">here</a>. </p>
+        function draw(xD, yD) {
+            ctx.fillRect(LEN * (xD - 1), LEN * (yD - 1), LEN, LEN);
+        }
 
-        <p>I am a co-founder and the CTO of Amorphous AI. Clinical data is unstructured. We are building solutions that automate healthcare data structuring and analysis. Doctors should focus on the patients, we take care of the rest. We believe that Europe is a great place to build, and we are lucky to have made a team of AI nerds who won't fall asleep until the benchmark is nailed. </p>
+        function nextStep() {
+            initTmp();
+            ctx.fillStyle = '#000000';
+            ctx.fillRect(0, 0, WIDTH, HEIGHT);
+            
+            for (let xVal = 1; xVal <= x + 1; xVal++) {
+                for (let yVal = 1; yVal <= y + 1; yVal++) {
+                    let neighbourSum = myGol[xVal - 1][yVal];
+                    neighbourSum += myGol[xVal - 1][yVal - 1];
+                    neighbourSum += myGol[xVal - 1][yVal + 1];
+                    neighbourSum += myGol[xVal][yVal - 1];
+                    neighbourSum += myGol[xVal][yVal + 1];
+                    neighbourSum += myGol[xVal + 1][yVal];
+                    neighbourSum += myGol[xVal + 1][yVal + 1];
+                    neighbourSum += myGol[xVal + 1][yVal - 1];
+                    
+                    if (myGol[xVal][yVal] === 1) {
+                        if (neighbourSum === 2 || neighbourSum === 3) {
+                            golTmp[xVal][yVal] = 1;
+                            // Stable cells in orange
+                            ctx.fillStyle = '#ff8800';
+                            draw(xVal, yVal);
+                        }
+                    } else if (neighbourSum === 3) {
+                        golTmp[xVal][yVal] = 1;
+                        // New cells in bright red
+                        ctx.fillStyle = '#ff4444';
+                        draw(xVal, yVal);
+                    }
+                }
+            }
+            
+            myGol = golTmp.slice();
+            
+            if (seenArray(myGol)) {
+                if (!gotScores) {
+                    document.getElementById('scorefinal').innerHTML = String(curScore);
+                    document.getElementById('stillplaying').style.display = 'none';
+                    document.getElementById('doneplaying').style.display = 'block';
+                    
+                    getScores(curScore)
+                        .then((value) => {
+                            console.log('Score submitted:', curScore);
+                        })
+                        .catch((err) => {
+                            console.log('Score submission failed:', err);
+                        });
+                }
+            } else {
+                curScore += 1;
+            }
+            
+            document.getElementById('score').innerHTML = String(curScore);
+        }
 
-        <p>I have a lot of international professional experience after having been raised in Shanghai and Singapore in a bi-lingual home (English and French) before doing my undergraduate degree in Montreal. </p>
+        function resetGame() {
+            initMatrix();
+            seenArrays = {};
+            curScore = 0;
+            document.getElementById('stillplaying').style.display = 'block';
+            document.getElementById('doneplaying').style.display = 'none';
+            gotScores = false;
+        }
 
-	<p>[<a href="./SandfelderDylanCV.pdf">Curriculum Vitae</a>]</p>
+        // Initialize game
+        window.addEventListener('load', function() {
+            const reloadButton = document.getElementById('reloadgame');
+            reloadButton.addEventListener('click', function(e) {
+                e.preventDefault();
+                resetGame();
+            });
+            
+            initMatrix();
+            setInterval(nextStep, 92);
+        });
 
-        <hr>
-
-	<h2 id="service">Professional Experience</h2>
-        <strong>Startups:</strong>
-        <li>2024 - Present: Amorphous AI (London, UK) - Co-Founder, CTO</li>
-        <li>2022 - 2023: Kumo (Mountain View, CA / Oxford, UK) - Resident Applied ML Engineer</li>
-        <li>2018 - 2022: Piriko (Montreal, QC) - Co-Founder, CTO</li>
-	<strong>Internships:</strong>
-	<li>2024: Record Financial Group (London, UK) - Quantitative Analyst Intern</li>
-	<li>2020 - 2021: Mila, i.e. Montreal Institute of Learning Algorithms (Montreal, QC) - Research Intern</li>
-	<li>2018: Medtronic, Surgical Robotics Lab (Boston, MA) - Software Engineering Intern</li>
-	<li>2017: Kouzhu Educational Technologies (Nanjing, China) - Lecturer, Educator</li>
-	<strong>Organizations:</strong>
-	<li>2016 - 2017: McGill Robotics (Montreal, QC) - Section Leader, Mentor, 2017 International RoboSub Finalist</li>
-
-        <hr>
-
-	<h2 id="award">Distinctions and Affiliations</h2>
-        <li>Oxford-Man Institute of Quantitative Finance - Full DPhil Funding</li>
-        <li>Oxford MSc Thesis - Distinction</li>
-        <li>McGill BSc - Distinction</li>
-        <li>McGill Science Undergraduate Research Award</li>
-        <li>International RoboSub Competition Finalist</li>
-
-        <hr>
-
-        <h2 id="publications">Selected Publications</h2>
-        <li><i>Sandfelder, Dylan and Cucuringu, Mihai and Dong, Xiaowen, "Data-Driven Graph Filters via Adaptive Spectral Shaping," GSP 2025 - Graph Signal Processing Workshop (GSP), 2025</i></li>
-        <li><i>Oliveira, Daniel and Sandfelder, Dylan and Fujita, André and Dong, Xiaowen and Cucuringu, Mihai, Tactical Asset Allocation with Macroeconomic Regime Detection (March 18, 2025). Available at SSRN: https://ssrn.com/abstract=5183762 or http://dx.doi.org/10.2139/ssrn.5183762</i></li>
-        <li><i>D. Sandfelder, P. Vijayan and W. L. Hamilton, "Ego-GNNs: Exploiting Ego Structures in Graph Neural Networks," ICASSP 2021 - 2021 IEEE International Conference on Acoustics, Speech and Signal Processing (ICASSP), 2021, pp. 8523-8527.</i></li>
-        <li><i>Liu, Renming, et al. "Towards a Taxonomy of Graph Learning Datasets." Presented at the Data-Centric AI Workshop at NeurIPS 2021, December 2021.</i></li>
-
-        <hr>
-
-        <h2>Something fun...<i style="float: right;"><a href="https://en.wikipedia.org/wiki/Conway%27s_Game_of_Life">Conway's Game of Life</a></i></h2>
-        <canvas id="golCanvas" style="width: 100%; height: 300px;">Go and look for a new browser.</canvas>
-        <div id="stillplaying" style="text-align: right;">
-          <div style="text-align: left; position: absolute;"><strong>Current Score:</strong></div>
-          <div style="text-align: center; position: relative;"><strong id="score"></strong></div>
-        </div>
-        <div id="doneplaying" style="text-align: right; display: none;">
-          <div style="position: relative; height: 23px;">
-            <div style="text-align: left; position: absolute;"><strong>You got a score of:</strong></div>
-            <div style="text-align: center; position: relative;"><strong id="scorefinal"></strong></div>
-          </div>
-          <!--<div style="position: relative; height: 23px;">
-            <div style="text-align: left; position: absolute;"><strong>Current high score:</strong></div>
-            <div style="text-align: center; position: relative;"><strong id="scoremax">Loading...</strong></div>
-          </div>
-          <div style="position: relative; height: 23px;">
-            <div style="text-align: left; position: absolute;"><strong>Current low score:</strong></div>
-            <div style="text-align: center; position: relative;"><strong id="scoremin">Loading...</strong></div>
-          </div>
-          <div style="position: relative; height: 23px; display: none;" id="newmax">
-            <div style="text-align: left; position: absolute;"><i>Congrats! You got the new high score!</i></div>
-          </div>
-          <div style="position: relative; height: 23px; display: none;" id="newmin">
-            <div style="text-align: left; position: absolute;"><i>Congrats! You got the new low score!</i></div>
-          </div>-->
-          <div style="text-align: left;"><a id="reloadgame" href="./#">Reset with a new random setup</a></div>
-        </div>
-    </div>
-
+        // Handle canvas resize
+        window.addEventListener('resize', function() {
+            canvas.width = canvas.offsetWidth;
+            initMatrix();
+        });
+    </script>
 </body>
-
-<script>
-  console.log("Welcome to the console, friend. Hope you're enjoying my website! - DS");
-  const canvas = document.getElementById('golCanvas');
-  const WIDTH = canvas.width;
-  const HEIGHT = canvas.height;
-  const LEN = 4;
-  const x = Math.floor(WIDTH / LEN);
-  const y = Math.floor(HEIGHT / LEN);
-  const ctx = canvas.getContext('2d');
-  let curScore = 0;
-  let seenArrays = {};
-  let myGol;
-  let golTmp;
-  let gotScores = false;
-  let initMat;
-  async function getScores(score) {
-    gotScores = true;
-    //let res = await fetch(`https://getscores-b6g7wawsrq-uc.a.run.app/getscores?grid=${initMat}&score=${String(score)}`);
-    let res = await fetch(`https://us-central1-websitegamescores.cloudfunctions.net/getscores?grid=${initMat}&score=${String(score)}`);
-    res = await res.json();
-    return res.result;
-  }
-  function seenArray(arr) {
-    const curHash = String(arr.flat());
-    if (curHash in seenArrays) {
-      return true;
-    }
-    seenArrays[curHash] = true;
-    return false;
-  }
-  function initTmp() {
-    for (let xVal = 0; xVal <= x + 2; xVal++) {
-      golTmp[xVal] = [];
-      for (let yVal = 0; yVal <= y + 2; yVal++) {
-        golTmp[xVal][yVal] = 0;
-      }
-    }
-  }
-  function initMatrix() {
-    ctx.fillStyle = 'rgb(222,222,222)';
-    ctx.fillRect(0, 0, WIDTH, HEIGHT);
-    initMat = '';
-    myGol = [];
-    golTmp = [];
-    for (let xVal = 0; xVal <= x + 2; xVal++) {
-      myGol[xVal] = [];
-      golTmp[xVal] = [];
-      for (let yVal = 0; yVal <= y + 2; yVal++) {
-        golTmp[xVal][yVal] = 0;
-        const randVal = Math.floor((Math.random() * 2));
-        myGol[xVal][yVal] = randVal;
-        initMat += String(randVal);
-        if (randVal === 1) {
-          ctx.fillStyle = 'rgb(31,102,184)';
-          draw(xVal + 1, yVal + 1);
-        }
-      }
-    }
-  }
-  function draw(xD, yD) {
-    ctx.fillRect(LEN * (xD - 1), LEN * (yD - 1), LEN, LEN);
-  }
-  function nextStep() {
-    initTmp();
-    ctx.fillStyle = 'rgb(222,222,222)';
-    ctx.fillRect(0, 0, WIDTH, HEIGHT);
-    for (let xVal = 1; xVal <= x + 1; xVal++) {
-      for (let yVal = 1; yVal <= y + 1; yVal++) {
-        let neighbourSum = myGol[xVal - 1][yVal];
-        neighbourSum += myGol[xVal - 1][yVal - 1];
-        neighbourSum += myGol[xVal - 1][yVal + 1];
-        neighbourSum += myGol[xVal][yVal - 1];
-        neighbourSum += myGol[xVal][yVal + 1];
-        neighbourSum += myGol[xVal + 1][yVal];
-        neighbourSum += myGol[xVal + 1][yVal + 1];
-        neighbourSum += myGol[xVal + 1][yVal - 1];
-        if (myGol[xVal][yVal] === 1) {
-          if (neighbourSum === 2 || neighbourSum === 3) {
-            golTmp[xVal][yVal] = 1;
-            ctx.fillStyle = 'rgb(0,33,71)';
-            draw(xVal, yVal);
-          }
-        } else if (neighbourSum === 3) {
-          golTmp[xVal][yVal] = 1;
-          ctx.fillStyle = 'rgb(31,102,184)';
-          draw(xVal, yVal);
-        }
-      }
-    }
-    myGol = golTmp.slice();
-    if (seenArray(myGol)) {
-      if (!gotScores) {
-        document.getElementById('scorefinal').innerHTML = String(curScore);
-        document.getElementById('stillplaying').style.display = 'none';
-        document.getElementById('doneplaying').style.display = 'block';
-        getScores(curScore)
-          .then((value) => {
-            const scoreArr = value.split(', ');
-            const curMax = Number(scoreArr[0].substring(5));
-            const curMin = Number(scoreArr[1].substring(5));
-            if (curScore === curMax) {
-              document.getElementById('newmax').style.display = 'block';
-            }
-            if (curScore === curMin) {
-              document.getElementById('newmin').style.display = 'block';
-            }
-            document.getElementById('scoremax').innerHTML = String(curMax);
-            document.getElementById('scoremin').innerHTML = String(curMin);
-          })
-          .catch((err) => {
-            console.log(err);
-          });
-      }
-    } else {
-      curScore += 1;
-    }
-    document.getElementById('score').innerHTML = String(curScore);
-  }
-  window.onload = function () {
-    const a = document.getElementById('reloadgame');
-    a.onclick = function () {
-      initMatrix();
-      seenArrays = {};
-      curScore = 0;
-      document.getElementById('stillplaying').style.display = 'block';
-      document.getElementById('doneplaying').style.display = 'none';
-      document.getElementById('newmax').style.display = 'none';
-      document.getElementById('newmin').style.display = 'none';
-      document.getElementById('scoremax').innerHTML = 'Loading...';
-      document.getElementById('scoremin').innerHTML = 'Loading...';
-      gotScores = false;
-      return false;
-    };
-  };
-  initMatrix();
-  setInterval(nextStep, 92);
-</script>
-
 </html>
